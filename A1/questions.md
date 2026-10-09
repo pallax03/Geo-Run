@@ -1,18 +1,6 @@
-# Introduction
+# Questions
 
-Corsa + inquinamento:
-
-- gamification social
-- monitoraggio:
-  - human AI: zone inquinate
-  - variazione dei vari percorsi
-- monitoraggio statistiche corsa
-  - tracker watch:
-  - Waze-like (social) -> segnalare cose
-
-## Questions
-
-### Generiche
+## General
 
 - Raccontami la tua routine di corsa: con che frequenza riesci ad andare e in quali orari o giorni della settimana?
 - Descrivimi il percorso che fai di solito quando esci a correre. Come hai scelto proprio quella zona rispetto ad altre?
