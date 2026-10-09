@@ -4,7 +4,7 @@
 1. Raccontami la tua routine attuale di attività all'aperto (corsa, camminata veloce, passeggiata). Come si inserisce nella tua giornata tipo?
     - Immediate User:
       In quali giorni e orari riesci a ritagliarti del tempo per uscire?
-    - Lead User: ---
+    - Lead User:
       Come si struttura il tuo piano di allenamento settimanale e come scegli gli orari?
     - Extreme User:
       Quali attività fai a piedi in città e cosa ti fa preferire una camminata/allenamento al chiuso rispetto alla corsa all'aperto?
