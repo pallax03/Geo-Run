@@ -4,7 +4,7 @@
 1. Raccontami la tua routine attuale di attività all'aperto (corsa, camminata veloce, passeggiata). Come si inserisce nella tua giornata tipo?
     - Immediate User:
       In quali giorni e orari riesci a ritagliarti del tempo per uscire?
-    - Lead User:
+    - Lead User: ---
       Come si struttura il tuo piano di allenamento settimanale e come scegli gli orari?
     - Extreme User:
       Quali attività fai a piedi in città e cosa ti fa preferire una camminata/allenamento al chiuso rispetto alla corsa all'aperto?
@@ -33,3 +33,5 @@ quali zone eviti o preferisci? (es. parchi, strade trafficate, zone industriali,
 14. Raccontami di un'occasione in cui hai incontrato un ostacolo o un imprevisto sul percorso (es. cantiere, strada chiusa, zona poco illuminata o spiacevole). Come hai reagito? L'hai comunicato o segnalato a qualcuno?
 15. Esci solitamente da solo/a o in compagnia? Se ti è capitato di fare camminate o corse di gruppo, com'è stata quell'esperienza?
 16. Ti capita di condividere i tuoi percorsi o i tuoi risultati con altre persone (amici, app, social)? Cosa ti spinge a farlo (o perché preferisci di no)?
+    - ci sarebbe un aspetto gamificato che ti piacerebbe avere?
+    - cosa condivideresti con i tuoi amici?

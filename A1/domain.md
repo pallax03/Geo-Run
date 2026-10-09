@@ -14,8 +14,8 @@
 **Problema d'indagine:** Comprendere come i cittadini vivono la città quando si muovono a piedi o corrono all'aperto, quali ostacoli ambientali (smog, traffico, cantieri, microclima) incontrano e come scelgono o modificano i propri itinerari quotidiani.
 
 ## 3. Tipologie di utenti
-* **Immediate Users:** Runner amatoriali urbani che corrono 2–3 volte a settimana in città.
-* **Leader / Experts Users:** Runner esperti/maratoneti che pianificano meticolosamente i percorsi o un allenatore di atletica/podismo.
+* **Immediate Users:** Runner amatoriali urbani che corrono 2–3 volte a settimana.
+* **Leader / Experts Users:** Runner esperti che sporadicamente partecipano a gare o eventi.
 * **Extreme Users:** Non corrono mai o raramente, e non hanno interesse a farlo.
 
 **Alex:**
