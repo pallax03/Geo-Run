@@ -6,11 +6,11 @@
       In quali giorni e orari riesci a ritagliarti del tempo per uscire?
     - Lead User:
       Come si struttura il tuo piano di allenamento settimanale e come scegli gli orari?
-    - Extreme User: 
+    - Extreme User:
       Quali attività fai a piedi in città e cosa ti fa preferire una camminata/allenamento al chiuso rispetto alla corsa all'aperto?
 2. Quali sono le ragioni principali che ti spingono ad uscire a correre o camminare all'aperto (es. salute, relax, staccare dal lavoro, esplorazione)?
-3. Raccontami un'occasione recente in cui avevi intenzione di uscire per fare attività fisica o una passeggiata, ma hai rinunciato o hai dovuto cambiare i tuoi piani. Cos'è successo? 
-4. Quali sono gli aspetti che rendono piacevole una tua uscita a piedi? E al contrario, quali sono i fattori che ti infastidiscono di più o ti affaticano prematuramente? 
+3. Raccontami un'occasione recente in cui avevi intenzione di uscire per fare attività fisica o una passeggiata, ma hai rinunciato o hai dovuto cambiare i tuoi piani. Cos'è successo?
+4. Quali sono gli aspetti che rendono piacevole una tua uscita a piedi? E al contrario, quali sono i fattori che ti infastidiscono di più o ti affaticano prematuramente?
 5. Ti capita mai di decidere di fare una passeggiata a piedi al posto di prendere un mezzo di trasporto (autobus, auto, bici)? Cosa guida questa scelta?
 6. Se potessi cambiare o migliorare un solo aspetto della tua esperienza di movimento a piedi/corsa in città, quale sarebbe?
 
@@ -26,7 +26,7 @@ quali zone eviti o preferisci? (es. parchi, strade trafficate, zone industriali,
 
 ### Smartwatch / App
 11. Quali dispositivi o app porti con te quando fai (corri / passeggi)?
-12. Durante o dopo un'uscita, quali informazioni o statistiche guardi sul tuo dispositivo? C'è mai stato un momento in cui avresti voluto sapere qualcosa che il tuo dispositivo non ti mostrava? 
+12. Durante o dopo un'uscita, quali informazioni o statistiche guardi sul tuo dispositivo? C'è mai stato un momento in cui avresti voluto sapere qualcosa che il tuo dispositivo non ti mostrava?
 13. Hai mai usato app o mappe per pianificare o esplorare un nuovo itinerario a piedi? Com'è stata l'esperienza e quali difficoltà hai riscontrato?
 
 ### Social / Gamification
