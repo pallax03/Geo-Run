@@ -14,21 +14,11 @@
 **Problema d'indagine:** Comprendere come i cittadini vivono la città quando si muovono a piedi o corrono all'aperto, quali ostacoli ambientali (smog, traffico, cantieri, microclima) incontrano e come scelgono o modificano i propri itinerari quotidiani.
 
 ## 3. Tipologie di utenti
-* **Immediate Users:** Runner amatoriali urbani che corrono 2–3 volte a settimana.
-* **Leader / Experts Users:** Runner esperti che sporadicamente partecipano a gare o eventi.
-* **Extreme Users:** Non corrono mai o raramente, e non hanno interesse a farlo.
-
-**Alex:**
-- Extreme Users
-- Leader / Experts Users
-
-**Sofia:**
-- Immediate Users
-- Extreme Users
-
-**Alessandro:**
-- Immediate Users
-- Leader / Experts Users
+| Tipologia | Descrizione | Interviste |
+| :--- | :--- | :--- |
+| **Immediate Users** | Runner amatoriali urbani che corrono 2–3 volte a settimana. | [Sofia](./interviews/immediate-sofia.md), [Alessandro](./interviews/immediate-alessandro.md) |
+| **Expert Users** | Runner esperti che sporadicamente partecipano a gare o eventi. | [Alex](./interviews/expert-alex.md), [Alessandro](./interviews/expert-alessandro.md) |
+| **Extreme Users** | Non corrono mai o raramente, e non hanno interesse a farlo. | [Alex](./interviews/extreme-alex.md), [Sofia](./interviews/extreme-sofia.md) |
 
 ## 4. Spazio di Esplorazione & Idee Iniziali (Brainstorming di Gruppo)
 **Nota**: Questa sezione raccoglie le ipotesi di partenza del team da verificare durante il Needfinding.
