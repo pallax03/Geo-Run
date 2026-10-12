@@ -1,10 +1,8 @@
-# notes 
-**Leader / Expert User.**
+# notes: Alex - Expert User
 
-p.s -> post registrazione
+## Questions
 
-
-1.
+### 1.
 
 3 giorni a settimana -> corsa
 
@@ -16,13 +14,13 @@ Mesi piu motivato risspetto ad altri
 In Estate 0 corse (Luglio / Agosto).
 **
 
-2.
+### 2.
 Allenamento
 Flessibilità
 
 TI fa star bene e ti fa staccare
 
-3.
+### 3.
 
 Sporadicamente
 
@@ -32,7 +30,7 @@ Pospone allenamento
 **
 Soprattutto per il caldo (peggio del freddo, in autonno si corre)
 
-4.
+### 4.
 
 Benessere
 - Da solo
@@ -49,7 +47,7 @@ Fastidi
 
 dura poco
 
-5. 
+### 5. 
 Sei piu motivato a fare un passeggiata, piuttosto che prendere un trasporto.
 
 Ha influenzato il fare le corse:
@@ -57,7 +55,7 @@ Ha influenzato il fare le corse:
 
 Ma cambia dalla persona
 
-6.
+### 6.
 Un aspetto che cambierei sono i percorsi, perche sono sempre gli stessi e non c'è varietà.
 
 Lungo mare, marciapiede / ciclabile.
@@ -65,14 +63,13 @@ Lungo mare, marciapiede / ciclabile.
 Condivsione di percorsi
 (strava lo e' gia ma **pagamento** e molto orientato alla condivisione ad eventi)
 
-8.
+### 8.
 
 PRIMO POSTO: Comodità, appena esci di casa sei li corri.
 
 creazione dei percorsi e degli itinerari, ma non si riescono a fare piu di 5km.
 
 Zone tranquille e con pochi pericoli.
-
 
 Sterrato Terreno ecc..
 Trail: Ghiaino / Terreno (non asfalto)
@@ -82,7 +79,7 @@ Altrimenti ti fai male con troppi dislivelli, sarebbe meglio per i principianti.
 
 Natura molto bello.
 
-9.
+### 9.
 
 Costruzione di Itinerario.
 Maps / WikiLoc (Bici)
@@ -102,7 +99,7 @@ Ti farebbe piacere avere un'app che ti dice la qualità dell'aria in tempo reale
 
 Forse ci farei caso in altre zone come capoluoghi
 
-11.
+### 11.
 
 Porti lo smartwatch, misura tutto lui?
 Sync con l'app Health
@@ -112,7 +109,7 @@ Strava ha il sync con app Nativa del telefono.
 
 non e' molto utile poiche' da le informazioni dell'app nativa.
 
-12.
+### 12.
 
 Durante l'allenamento:
 - Battito cardiaco
@@ -134,7 +131,7 @@ Post-Allenamento: (Molto interessante + del allenamento)
 5. passo medio (min/km)
 6. battito medio (bpm)
 
-13.
+### 13.
 
 Un Layout basato sul percorso ti farebbe comodo?
 Circuito di mario kart farebbe comodo.
@@ -165,7 +162,7 @@ p.s: **MOOOOOOOOLTO IMPORTANTE**
 disidratazione durante l'allenamento.
 
 
-14.
+### 14.
 
 non esiste la funzionalità quindi non si sa.
 Magari a fine allenamento.
@@ -173,13 +170,13 @@ Con la mappa sarebbe molto piu veloce
 
 Serve molto prima di correre. (si ritorna al problema della segnalazione dei cantieri)
 
-15.
+### 15.
 
 Compagnia (> 2 persone) è molto più interessante e ti stimola di piu.
 
 Sei molto piu 'innocente' -> non allenamento / corsetta leggera.
 
-16.
+### 16.
 
 Strava -> condivisione dei percorsi e dei risultati.
 Alberto ha finito l'allenamneto e ci fai caso (paragonando)
@@ -195,8 +192,7 @@ Eventi Corse e gare -> Vinci medaglie (reale >>>> virtuale)
 
 **Corsa in compagnia** -> motivazione a fare di piu, potrebbe essere un aspetto gamificato.
 
-
-p.s: IMPLEMENTATION / Prototipo
+## IMPLEMENTATION / Prototipo
 
 Circuito tipo mario kart (schermata secondaria):
 * fontanelle dell'acqua -> segnalazione tramite app (tipo OpenStreetMap) e poi visualizzazione tramite app.
