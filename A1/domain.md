@@ -1,17 +1,15 @@
 # Domain & Themes Overview 
 ## 1. Temi del Corso
-* Tema Verticale Primario:
-  * Smart Cities & Urban Life (Accessibilità urbana, livellamento dell'esperienza negli spazi pubblici, navigazione e vivibilità cittadina)
-* Tema Verticale Secondario:
-  * Health and Wellbeing (Promozione della salute fisica, riduzione dell'esposizione a fattori nocivi/inquinamento, benessere mentale).
+* Tema Verticale: 
+  * Health and Wellbeing (promozione della salute fisica, riduzione dell'esposizione a fattori nocivi/inquinamento, benessere mentale).
 * Temi Orizzontali Integrati:
-  1. Human-AI Interaction: Algoritmi intelligenti per l'identificazione e la predizione di zone inquinate/trafficate e per la generazione dinamica di variazioni di percorso personalizzate.
-  2. Playful Interaction & Gamification / Social: Dinamiche collaborative stile *crowdsourcing* (segnalazioni in tempo reale stile Waze), sfide comunitarie e condivisione dei traguardi.
+  1. Human-AI Interaction: algoritmi intelligenti per l'identificazione e la predizione di zone inquinate/trafficate e per la generazione dinamica di variazioni di percorso personalizzate.
+  2. Playful Interaction & Gamification / Social: dinamiche collaborative stile *crowdsourcing* (segnalazioni in tempo reale stile Waze), sfide comunitarie e condivisione dei traguardi.
 
 ## 2. Definizione del Dominio Ristretto
-**Dominio:** Mobilità attiva e attività fisica urbana (corsa e camminata) in relazione alla qualità dell'aria, alla sicurezza percepita e alla variabilità dei percorsi.
+**Dominio:** mobilità attiva e attività fisica urbana (corsa e camminata) in relazione alla qualità dell'aria, alla sicurezza percepita e alla variabilità dei percorsi.
 
-**Problema d'indagine:** Comprendere come i cittadini vivono la città quando si muovono a piedi o corrono all'aperto, quali ostacoli ambientali (smog, traffico, cantieri, microclima) incontrano e come scelgono o modificano i propri itinerari quotidiani.
+**Problema d'indagine:** comprendere come i cittadini vivono la città quando si muovono a piedi o corrono all'aperto, quali ostacoli ambientali (smog, traffico, cantieri, microclima) incontrano e come scelgono o modificano i propri itinerari quotidiani.
 
 ## 3. Tipologie di utenti
 | Tipologia | Descrizione | Interviste |
@@ -21,7 +19,7 @@
 | **Extreme Users** | Non corrono mai o raramente, e non hanno interesse a farlo. | [Alex](./interviews/extreme-alex.md), [Sofia](./interviews/extreme-sofia.md) |
 
 ## 4. Spazio di Esplorazione & Idee Iniziali (Brainstorming di Gruppo)
-**Nota**: Questa sezione raccoglie le ipotesi di partenza del team da verificare durante il Needfinding.
+**Nota**: questa sezione raccoglie le ipotesi di partenza del team da verificare durante il Needfinding.
 
 * Monitoraggio & Ambient Intelligence:
   * Integrazione con smartwatch / tracker da polso per monitoraggio metriche fisiche e qualità dell'aria.
