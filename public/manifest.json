@@ -1,0 +1,15 @@
+{
+  "name": "GeoRun",
+  "short_name": "GeoRun",
+  "description": "Percorsi di corsa urbana sicuri e salutari",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#f4f7f2",
+  "theme_color": "#14532d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
