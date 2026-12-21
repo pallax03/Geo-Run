@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Monochrome Apple Maps-inspired themes matching A4/fixed/*.png */
+@plugin "daisyui/theme" {
+  name: "georun-light";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f4f5;
+  --color-base-300: #e4e4e7;
+  --color-base-content: #141414;
+
+  --color-primary: #141414;
+  --color-primary-content: #ffffff;
+  --color-secondary: #f4f4f5;
+  --color-secondary-content: #141414;
+  --color-accent: #141414;
+  --color-accent-content: #ffffff;
+  --color-neutral: #141414;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 9999px;
+  --radius-field: 0.75rem;
+  --radius-box: 1.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "georun-dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #18181b;
+  --color-base-200: #0f0f10;
+  --color-base-300: #27272a;
+  --color-base-content: #f4f4f5;
+
+  --color-primary: #f4f4f5;
+  --color-primary-content: #0f0f10;
+  --color-secondary: #27272a;
+  --color-secondary-content: #f4f4f5;
+  --color-accent: #f4f4f5;
+  --color-accent-content: #0f0f10;
+  --color-neutral: #27272a;
+  --color-neutral-content: #f4f4f5;
+
+  --color-info: #60a5fa;
+  --color-info-content: #0f0f10;
+  --color-success: #4ade80;
+  --color-success-content: #0f0f10;
+  --color-warning: #fbbf24;
+  --color-warning-content: #0f0f10;
+  --color-error: #f87171;
+  --color-error-content: #0f0f10;
+
+  --radius-selector: 9999px;
+  --radius-field: 0.75rem;
+  --radius-box: 1.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--color-base-200);
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Keep Leaflet below floating sheets and pill navbar. */
+.leaflet-container {
+  z-index: 0;
+  font: inherit;
+  background: var(--color-base-200);
+}
+
+.leaflet-control-attribution {
+  font-size: 9px;
+  opacity: 0.6;
+}

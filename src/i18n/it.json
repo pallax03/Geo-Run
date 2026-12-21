@@ -1,0 +1,166 @@
+{
+  "app": {
+    "name": "GeoRun",
+    "subtitle": "La tua prossima corsa, a partire dal tempo che hai."
+  },
+  "nav": {
+    "home": "Home",
+    "runs": "Corse",
+    "friends": "Amici",
+    "back": "Indietro",
+    "close": "Chiudi"
+  },
+  "common": {
+    "km": "km",
+    "min": "min",
+    "you": "Tu",
+    "goHome": "Torna alla home",
+    "save": "Salva"
+  },
+  "home": {
+    "title": "Attività di oggi",
+    "pill": "IL MIO ALLENAMENTO",
+    "todayCard": "Corsa di oggi",
+    "status": "IN PROGRAMMA",
+    "targetDist": "Distanza obiettivo",
+    "maxTime": "Tempo massimo",
+    "openToday": "Apri la corsa di oggi",
+    "recent": "Attività recenti",
+    "recentTag": "ULTIME CORSE"
+  },
+  "newRun": {
+    "header": "Nuova corsa",
+    "recommended": "Percorso consigliato di oggi",
+    "freeRun": "Inizia corsa libera",
+    "saved": "Percorsi salvati",
+    "filters": {
+      "all": "Tutti",
+      "saved": "Preferiti",
+      "lit": "Ben illuminati"
+    },
+    "savedBy": "Salvato da {name}",
+    "empty": "Nessun percorso con questo filtro"
+  },
+  "routes": {
+    "header": "Percorso",
+    "preview": "ANTEPRIMA",
+    "estimated": "{n} min stimati · {km} km · ↑ {elev} m",
+    "timeQuestion": "Quanto tempo hai?",
+    "timeOption": "Entro {n} min",
+    "edit": "Modifica parametri",
+    "distance": "Distanza",
+    "lighting": "Illuminato",
+    "fountains": "Fontanelle",
+    "sidewalk": "Solo marciapiedi",
+    "regenerate": "Rigenera percorso",
+    "approx": "Mostro il percorso più vicino",
+    "start": "Inizia percorso",
+    "air": "Qualità aria",
+    "traffic": "Traffico",
+    "favorite": "Salva percorso",
+    "airLevels": {
+      "excellent": "Ottima",
+      "good": "Buona",
+      "poor": "Scarsa"
+    }
+  },
+  "run": {
+    "freeName": "Corsa libera",
+    "straight": "Vai dritto",
+    "detourTurn": "Prosegui dritto",
+    "ahead": "Per {m} m",
+    "elapsed": "Tempo",
+    "distance": "Distanza",
+    "pace": "Passo medio",
+    "remaining": "{n} min rimanenti",
+    "arrived": "Arrivato!",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "finish": "Termina corsa",
+    "simulate": "Simula cambio strada",
+    "recalculating": "Ricalcolo del percorso...",
+    "onStreet": "Sei già su {street}",
+    "detourActive": "Nuovo percorso attivo",
+    "detourDelta": "+{km} km · allenamento in corso",
+    "noRun": "Nessuna corsa attiva"
+  },
+  "summary": {
+    "header": "Riepilogo corsa",
+    "done": "ALLENAMENTO COMPLETATO",
+    "duration": "Durata",
+    "saveRoute": "Salva percorso",
+    "aiTitle": "Analisi AI e progressi",
+    "aiFaster": "Passo medio migliorato di {sec} sec/km rispetto alle ultime corse.",
+    "aiSlower": "Passo di {sec} sec/km più lento delle ultime corse: ottimo recupero.",
+    "aiFirst": "Ottimo inizio! Continua così per tracciare i tuoi progressi.",
+    "detourTitle": "Ricalcolo incluso",
+    "detourBody": "+{km} km rispetto al percorso iniziale.",
+    "saveHome": "Salva e torna alla home",
+    "empty": "Nessuna corsa da riepilogare"
+  },
+  "friends": {
+    "header": "Amici",
+    "search": "Cerca un amico...",
+    "count": "Amici trovati: {n}",
+    "newActivity": "Nuove attività",
+    "add": "Aggiungi amico",
+    "addPlaceholder": "Nome amico",
+    "addConfirm": "Aggiungi",
+    "badgesVisible": "{n} badge visibili",
+    "shared": "Attività condivise",
+    "remove": "Rimuovi dagli amici",
+    "removeConfirm": "Rimuovere {name} dagli amici?",
+    "empty": "Nessun amico trovato",
+    "noShared": "Nessuna attività condivisa",
+    "notFound": "Amico non trovato"
+  },
+  "profile": {
+    "title": "Profilo",
+    "friendsCount": "{n} amici",
+    "badges": "Badge",
+    "badgesHidden": "Nascosti dalle impostazioni privacy",
+    "history": "Attività recenti",
+    "settings": "Impostazioni",
+    "empty": "Nessuna corsa salvata"
+  },
+  "badges": {
+    "streak-3": "Costanza",
+    "safe-detour": "Deviazione",
+    "well-lit": "Luce",
+    "hydrated": "Idratazione",
+    "five-k": "5K",
+    "explorer": "Esploratore"
+  },
+  "settings": {
+    "header": "Impostazioni",
+    "privacySection": "Privacy e condivisione",
+    "privacyHint": "Vale per tutte le tue corse e i badge.",
+    "visibility": {
+      "onlyMe": "Solo io",
+      "friends": "Amici stretti",
+      "public": "Pubblico"
+    },
+    "showMap": "Mostra mappa percorso",
+    "showPerf": "Mostra passo e FC",
+    "hideEndpoints": "Nascondi inizio e fine",
+    "showBadges": "Mostra badge agli amici",
+    "preview": "Anteprima live",
+    "mapHidden": "Mappa nascosta",
+    "endpointsMasked": "Inizio/fine oscurati",
+    "perfHidden": "Passo e FC nascosti",
+    "appearance": "Aspetto",
+    "darkMode": "Tema scuro",
+    "notifications": "Notifiche",
+    "autoReroute": "Ricalcolo automatico percorso",
+    "runReminders": "Promemoria corsa",
+    "data": "Dati",
+    "reset": "Reset dati demo",
+    "resetConfirm": "Ripristinare tutti i dati demo?"
+  },
+  "error": {
+    "title": "Qualcosa è andato storto",
+    "body": "Puoi riprovare o ripristinare i dati demo.",
+    "retry": "Riprova",
+    "reset": "Ripristina demo"
+  }
+}
