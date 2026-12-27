@@ -6,18 +6,18 @@ AI is used **only** to implement the Assignment 5 High-Fidelity Prototype.
 
 ## Stack
 - **Core:** Vite + React (JSX, no TypeScript) + Tailwind CSS + DaisyUI + Lucide Icons + Leaflet.js (OpenStreetMap).
-- **PWA:** `public/manifest.json` + minimal service worker for fullscreen mobile testing.
+- **PWA:** `app/public/manifest.json` + minimal service worker for fullscreen mobile testing.
 - **Language:**
   - source code MUST be in **English**.
-  - UI text MUST be in **Italian** localized in a i18n JSON file (see `src/i18n/it.json`).
+  - UI text MUST be in **Italian** localized in a i18n JSON file (see `app/src/i18n/it.json`).
 
 ## Structure
-- Root: `package.json`, `vite.config.js` (GitHub Pages `base` path), `.github/workflows/deploy.yml`, `index.html`.
-- `src/index.css`: Tailwind + DaisyUI theme/CSS variables (single source of truth for colors/fonts).
-- `src/data/mockData.js`: All pre-stored routes, fountains, illumination %, badges, and copy (keep beginner-friendly).
-- `src/store/useAppStore.js`: Persistent state via `localStorage` (versioned key + `try/catch` fallback + `resetDemoData()`).
-- `src/components/`: Small, reusable UI blocks (`MobileShell`, `RouteMap`, `ErrorBoundary`, etc.).
-- `src/views/`: Screens covering all 3 tasks.
+- `app/`: `package.json`, `vite.config.js` (GitHub Pages `base` path), `index.html`. Run npm commands here. The deploy workflow stays in `.github/workflows/`.
+- `app/src/index.css`: Tailwind + DaisyUI theme/CSS variables (single source of truth for colors/fonts).
+- `app/src/data/mockData.js`: All pre-stored routes, fountains, illumination %, badges, and copy (keep beginner-friendly).
+- `app/src/store/useAppStore.js`: Persistent state via `localStorage` (versioned key + `try/catch` fallback + `resetDemoData()`).
+- `app/src/components/`: Small, reusable UI blocks (`MobileShell`, `RouteMap`, `ErrorBoundary`, etc.).
+- `app/src/views/`: Screens covering all 3 tasks.
 
 ## Core Tasks (End-to-End)
 1. **Simple:** Post-run badge notification → share with granular privacy (Public/Friends/Private + toggle to hide pace/HR while sharing route/POIs) → visual confirmation.
