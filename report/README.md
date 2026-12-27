@@ -27,3 +27,12 @@ points to a separate empty tree so GitHub source archives exclude course files.
 The release notes identify the actual build commit. The repository itself retains
 its existing history. Keep a copy of this folder and the compiled PDF before
 retiring the fork.
+
+## Moving the report
+
+Copy this directory without build/ to the group repository. Run make build
+inside the copy. All figures and links are local to the LaTeX project.
+Update appURL in metadata.tex before retiring the temporary site. This changes
+both the printed link and QR code. Set protocolURL and academicYear when known.
+Keep personal identifiers out of the public branch. The layout draws on
+https://github.com/unibo-disi-cesena/thesis-template (CC0).
