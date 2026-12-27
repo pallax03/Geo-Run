@@ -1,0 +1,24 @@
+\section{High-fidelity prototype}\label{high}
+\subsection{From a sequence to a working application}
+The \href{\repository}{group repository contains the full prototype source}. Vite builds the React application for static hosting. React components let the preview and live session share a map while displaying different controls. Leaflet overlays route geometry and water stops on CARTO tiles based on OpenStreetMap. Tailwind CSS and DaisyUI provide consistent controls across light and dark themes. Lucide icons mark actions such as editing and saving.
+
+\trio{high-fidelity}{home}{privacy}{edit}{The running application in dark mode. Today's recommendation, privacy settings and the route preview support three different decisions before a run.}
+
+\subsection{What friends see}
+In the storyboard, a badge prompts a one-off decision. In the application, the runner opens settings through the profile and chooses an audience. Separate switches control the map, performance data, endpoints and badges. The preview lets a runner inspect the result without sending anything. These controls persist across sessions. A dedicated post-run sharing notification and delivery to a real friend remain outside this implementation.
+
+\subsection{Adapting the route}
+The suggested distance and estimated time are visible before opening the map. A runner who cannot spare that much time can select a shorter duration or open the editor. Distance, lighting, fountains and pavement preferences influence which stored route the prototype selects. The map and statistics change together so the runner can check the trade-off before starting.
+\clearpage
+\subsection{Reading a change of direction}
+\trio{high-fidelity}{custom}{run}{summary}{The expanded editor, live run and saved-distance preview. The final example shows an intentionally short demonstration run.}
+
+The editor occupies much of the screen when a runner can stop to make a decision. Once the session starts, the next direction takes priority. A collapsible panel keeps elapsed time, distance and pace within reach. If automatic rerouting is enabled, the prototype simulates an obstruction after about six seconds. It previews a detour during recalculation and switches paths automatically. A manual trigger lets the facilitator reproduce the interruption.
+
+\subsection{Phone conventions}
+A web app manifest and service worker support installed testing. The layout follows the available viewport height and reserves space for the phone's safe areas. The three main navigation targets are at least 44 pixels high. Their animated selection respects reduced motion. A back gesture during training opens a confirmation dialog so a mistaken exit need not discard the run. Returning from the summary saves the activity.
+
+\subsection{What the simulation can establish}
+The route catalogue, environmental values, friends and initial activities come from stored examples. The simulation advances twenty seconds per real second. It computes the runner's position along a line and generates heart rate for the summary. The detour is a geometric demonstration. It cannot verify current street conditions or guarantee a safe route.
+
+Browser storage retains preferences, saved activities and earned badges on the device. Clearing it removes those changes. The active timer is held in memory, and map tiles depend on network access. The prototype can therefore support an evaluation of how people interpret the screens, while field navigation and sensor accuracy remain untested.
