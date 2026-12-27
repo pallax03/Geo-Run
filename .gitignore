@@ -4,3 +4,6 @@ dist/
 *.log
 .env
 .env.local
+
+# Local PDF output left behind when switching branches
+/report/build/
