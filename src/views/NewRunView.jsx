@@ -21,7 +21,7 @@ export default function NewRunView() {
   })
 
   return (
-    <div className="pb-28">
+    <div>
       <ScreenHeader
         title={t('newRun.header')}
         right={

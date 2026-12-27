@@ -98,6 +98,8 @@ export const actions = {
 
   startRun: (routeId) => setState({ currentRun: { routeId }, lastRun: null }),
 
+  abandonRun: () => setState({ currentRun: null }),
+
   finishRun: (run) =>
     setState({ currentRun: null, lastRun: { id: `run-${Date.now()}`, date: new Date().toISOString(), ...run } }),
 

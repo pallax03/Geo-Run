@@ -2,7 +2,7 @@ import { Award, MoreVertical, UserMinus } from 'lucide-react'
 import ScreenHeader from '../components/ScreenHeader'
 import ActivityCard from '../components/ui/ActivityCard'
 import { t } from '../i18n'
-import { navigate } from '../router'
+import { goBack } from '../router'
 import { useAppStore } from '../store/useAppStore'
 
 export default function FriendProfileView({ friendId }) {
@@ -21,7 +21,7 @@ export default function FriendProfileView({ friendId }) {
   const remove = () => {
     if (!window.confirm(t('friends.removeConfirm', { name: friend.name }))) return
     actions.removeFriend(friend.id)
-    navigate('/friends', { replace: true })
+    goBack('/friends')
   }
 
   return (

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUp, Clock, Pause, Play, Square, Shuffle, CornerUpRight, ChevronDown } from 'lucide-react'
+import { ChevronLeft, ArrowUp, Clock, Pause, Play, Square, Shuffle, CornerUpRight, ChevronDown } from 'lucide-react'
 import RouteMap from '../components/RouteMap'
 import { REROUTE, USER_PACE_SEC_PER_KM } from '../data/mockData'
 import { t } from '../i18n'
-import { navigate } from '../router'
+import { goBack, navigate, protectRun } from '../router'
 import { useAppStore } from '../store/useAppStore'
 import { formatDuration, formatKm, formatPace } from '../utils/format'
 import { buildDetour, kmToNextTurn, pathLengthKm, pathUpToKm, pointAtKm } from '../utils/geo'
@@ -36,6 +36,19 @@ export default function ActiveRunView({ routeId }) {
 
 function ActiveRun({ route, dark, autoReroute }) {
   const [, actions] = useAppStore()
+  const exitDialog = useRef(null)
+  const release = useRef(null)
+  useEffect(() => {
+    release.current = protectRun(() => exitDialog.current.showModal())
+    return () => release.current()
+  }, [])
+
+  const abandon = () => {
+    release.current()
+    actions.abandonRun()
+    goBack()
+  }
+
   const [elapsedSec, setElapsedSec] = useState(0)
   const [paused, setPaused] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(true)
@@ -106,16 +119,30 @@ function ActiveRun({ route, dark, autoReroute }) {
         dark={dark}
       />
 
+      <dialog ref={exitDialog} className="modal" aria-labelledby="leave-title">
+        <div className="modal-box max-w-sm space-y-4">
+          <h2 id="leave-title" className="text-xl font-bold">{t('run.leave')}</h2>
+          <p>{t('run.leaveHint')}</p>
+          <button className="btn btn-primary min-h-11 w-full" onClick={() => exitDialog.current.close()}>
+            {t('run.continue')}
+          </button>
+          <button className="btn btn-outline min-h-11 w-full" onClick={abandon}>{t('run.abandon')}</button>
+        </div>
+      </dialog>
+
       {/* High-contrast floating top banner (matches A4/fixed/03-05) */}
       <div className="fixed inset-x-0 top-0 z-10 mx-auto max-w-[430px] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <div className="flex items-center gap-3 rounded-3xl bg-neutral p-4 text-neutral-content shadow-xl transition-all duration-300">
+        <div className="flex items-center gap-1 rounded-3xl bg-neutral p-2 text-neutral-content shadow-xl transition-all duration-300">
+          <button className="btn btn-ghost btn-circle size-11" aria-label={t('nav.back')} onClick={() => exitDialog.current.showModal()}>
+            <ChevronLeft size={22} />
+          </button>
           {recalculating ? (
             <span className="loading loading-spinner loading-md shrink-0" />
           ) : (
             <ArrowUp size={28} strokeWidth={2.5} className="shrink-0" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xl font-extrabold leading-tight">
+            <p className="truncate text-base font-extrabold leading-tight">
               {recalculating
                 ? t('run.recalculating')
                 : t(rerouted ? 'run.detourTurn' : 'run.straight')}
@@ -144,7 +171,7 @@ function ActiveRun({ route, dark, autoReroute }) {
             type="button"
             onClick={() => setDrawerOpen((o) => !o)}
             aria-expanded={drawerOpen}
-            className="flex w-full items-center justify-between px-4 pt-2.5 pb-2"
+            className="flex min-h-11 w-full items-center justify-between px-4 pt-2.5 pb-2"
           >
             <span className="h-1 w-10 rounded-full bg-base-300" aria-hidden="true" />
             <span className="flex items-center gap-2 text-xs font-bold tabular-nums text-base-content/70">
@@ -157,7 +184,7 @@ function ActiveRun({ route, dark, autoReroute }) {
             className={`grid transition-all duration-300 ease-out ${drawerOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
           >
             <div className="overflow-hidden">
-              <div className="space-y-3 px-4 pb-4">
+              <div className="max-h-[60dvh] space-y-3 overflow-y-auto px-4 pb-4">
                 {rerouted && (
                   <div className="flex items-center gap-2.5 rounded-2xl bg-base-200/90 px-3 py-2 text-xs">
                     <CornerUpRight size={16} className="shrink-0" />
