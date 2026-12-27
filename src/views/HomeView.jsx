@@ -18,7 +18,7 @@ export default function HomeView() {
   ]
 
   return (
-    <div className="pb-28">
+    <div>
       <ScreenHeader
         title={t('app.name')}
         right={

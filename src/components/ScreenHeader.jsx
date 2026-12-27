@@ -1,3 +1,4 @@
+import { goBack } from '../router'
 import { ChevronLeft, X } from 'lucide-react'
 import { t } from '../i18n'
 
@@ -8,24 +9,15 @@ export default function ScreenHeader({ title, backTo, onBack, closeIcon = false,
 
   const content = (
     <>
-      {hasBack &&
-        (onBack ? (
-          <button
-            className="btn btn-ghost btn-square btn-sm min-h-11 min-w-11 rounded-xl"
-            onClick={onBack}
-            aria-label={t(closeIcon ? 'nav.close' : 'nav.back')}
-          >
-            <Icon size={22} />
-          </button>
-        ) : (
-          <a
-            href={`#${backTo}`}
-            className="btn btn-ghost btn-square btn-sm min-h-11 min-w-11 rounded-xl"
-            aria-label={t(closeIcon ? 'nav.close' : 'nav.back')}
-          >
-            <Icon size={22} />
-          </a>
-        ))}
+      {hasBack && (
+        <button
+          className="btn btn-ghost btn-square btn-sm min-h-11 min-w-11 rounded-xl"
+          onClick={onBack ?? (() => goBack(backTo))}
+          aria-label={t(closeIcon ? 'nav.close' : 'nav.back')}
+        >
+          <Icon size={22} />
+        </button>
+      )}
       <h1 className={`min-w-0 flex-1 truncate font-extrabold tracking-tight ${floating ? 'text-base' : 'text-xl'}`}>
         {title}
       </h1>

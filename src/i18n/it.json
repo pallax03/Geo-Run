@@ -65,6 +65,10 @@
     }
   },
   "run": {
+    "leave": "Abbandonare la corsa?",
+    "leaveHint": "Se abbandoni, perderai i progressi di questa corsa.",
+    "continue": "Continua la corsa",
+    "abandon": "Abbandona",
     "freeName": "Corsa libera",
     "straight": "Vai dritto",
     "detourTurn": "Prosegui dritto",

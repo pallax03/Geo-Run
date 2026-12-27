@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import MobileShell from './components/MobileShell'
 import { useHashRoute } from './router'
 import HomeView from './views/HomeView'
@@ -29,7 +28,6 @@ function resolve(path) {
 
 export default function App() {
   const path = useHashRoute()
-  useEffect(() => window.scrollTo(0, 0), [path])
 
   return (
     <MobileShell showNav={MAIN_TABS.includes(path)} activePath={path}>

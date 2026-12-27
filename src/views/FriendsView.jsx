@@ -22,7 +22,7 @@ export default function FriendsView() {
   }
 
   return (
-    <div className="pb-28">
+    <div>
       <ScreenHeader
         title={t('friends.header')}
         right={
