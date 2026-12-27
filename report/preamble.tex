@@ -1,0 +1,26 @@
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype,graphicx,xcolor,booktabs,tabularx,caption,fancyhdr,titlesec,parskip}
+\usepackage[export]{adjustbox}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\definecolor{pine}{HTML}{18513E}
+\usepackage[colorlinks,allcolors=pine]{hyperref}
+\hypersetup{pdftitle={Geo-Run | Final HCI Report},pdfauthor={\authors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{pine}GEO-RUN}
+\fancyhead[R]{\small\sffamily Human--Computer Interaction}
+\fancyfoot[R]{\sffamily\thepage}
+\titleformat{\section}{\sffamily\bfseries\color{pine}\LARGE}{\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large}{\thesubsection}{.6em}{}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=pine}}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newcommand{\plate}[3]{\par\begingroup\centering
+\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{assets/#1}
+\captionof{figure}{#3}\par\endgroup}
+\newcommand{\trio}[5]{\par\begingroup\centering
+\includegraphics[width=.29\linewidth]{assets/#1/#2.png}\hfill
+\includegraphics[width=.29\linewidth]{assets/#1/#3.png}\hfill
+\includegraphics[width=.29\linewidth]{assets/#1/#4.png}
+\captionof{figure}{#5}\par\endgroup}
+\hypersetup{pageanchor=false}

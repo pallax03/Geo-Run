@@ -1,0 +1,73 @@
+name: Final HCI report
+on:
+  push:
+    branches: [report]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geo-run-report
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'pallax03/Geo-Run' && github.ref == 'refs/heads/report'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: report
+      - run: make -C report build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-report
+          path: report/build/Geo-Run-Final-Report.pdf
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-report
+      - name: Update the public PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=report-latest
+          pdf=Geo-Run-Final-Report.pdf
+          test -s "$pdf"
+          if [[ "$(gh api "repos/$GH_REPO/commits/report" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            echo "A newer revision is available."
+            exit 0
+          fi
+          # Never tag the course tree, which includes signed participant records.
+          git init -q
+          git config user.name github-actions
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git remote add origin "https://github.com/$GH_REPO.git"
+          gh auth setup-git
+          if ! git ls-remote --exit-code origin "refs/tags/$tag"; then
+            tree=$(git mktree </dev/null)
+            root=$(git commit-tree "$tree" -m 'Public report downloads')
+            git push origin "$root:refs/tags/$tag"
+          fi
+          git fetch --depth=1 origin "refs/tags/$tag"
+          test -z "$(git ls-tree FETCH_HEAD)"
+          notes="Built from $GITHUB_SHA on $(date -u +%F). Download the PDF attachment."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$pdf" --clobber
+            gh release edit "$tag" --prerelease --notes "$notes"
+          else
+            gh release create "$tag" "$pdf" --verify-tag --prerelease \
+              --title "Geo-Run Final Report" --notes "$notes"
+          fi
