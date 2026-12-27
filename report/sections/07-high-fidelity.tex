@@ -1,6 +1,6 @@
 \section{High-fidelity prototype}\label{high}
 \subsection{From a sequence to a working application}
-The \href{\repository}{group repository contains the full prototype source}. Vite builds the React application for static hosting. React components let the preview and live session share a map while displaying different controls. Leaflet overlays route geometry and water stops on CARTO tiles based on OpenStreetMap. Tailwind CSS and DaisyUI provide consistent controls across light and dark themes. Lucide icons mark actions such as editing and saving.
+The \href{\appURL}{live application} runs in a mobile browser. The \href{\repository}{group repository contains the full prototype source}. Vite builds the React application for static hosting. React components let the preview and live session share a map while displaying different controls. Leaflet overlays route geometry and water stops on CARTO tiles based on OpenStreetMap. Tailwind CSS and DaisyUI provide consistent controls across light and dark themes. Lucide icons mark actions such as editing and saving.
 
 \trio{high-fidelity}{home}{privacy}{edit}{The running application in dark mode. Today's recommendation, privacy settings and the route preview support three different decisions before a run.}
 
@@ -9,6 +9,23 @@ In the storyboard, a badge prompts a one-off decision. In the application, the r
 
 \subsection{Adapting the route}
 The suggested distance and estimated time are visible before opening the map. A runner who cannot spare that much time can select a shorter duration or open the editor. Distance, lighting, fountains and pavement preferences influence which stored route the prototype selects. The map and statistics change together so the runner can check the trade-off before starting.
+\clearpage
+\subsection{Comparing the route preview}
+\begin{center}
+\begin{minipage}{.36\linewidth}\centering
+\heading{Figma}\par\smallskip
+\includegraphics[height=.43\textheight]{assets/medium-fidelity/02-Route.png}
+\end{minipage}\hspace{8mm}%
+\begin{minipage}{.36\linewidth}\centering
+\heading{Web application}\par\smallskip
+\includegraphics[height=.43\textheight]{assets/high-fidelity/edit.png}
+\end{minipage}
+\captionof{figure}{The same decision in the Figma preview and the working application shown in dark mode. Both keep the route visible above the start control.}
+\end{center}
+
+In both versions the map takes up most of the screen. The runner can see the shape of the loop before reading the details. In the application, the pencil opens the controls on top of that map. Changing the time budget updates the route without sending the runner back to the home screen.
+
+The lower panel grows to accommodate the sliders. This makes precise changes possible, but leaves less space to judge the path. Closing the editor restores the wider view before departure.
 \clearpage
 \subsection{Reading a change of direction}
 \trio{high-fidelity}{custom}{run}{summary}{The expanded editor, live run and saved-distance preview. The final example shows an intentionally short demonstration run.}
