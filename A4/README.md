@@ -1,6 +1,6 @@
 # Assignment 4: Medium-Fidelity Prototype
 
-## **Geo-Run**: *LA CAMMINATA IN MEZZO AL VERDE* (?)
+## **Geo-Run**: *LA CAMMINATA IN MEZZO AL VERDE*
 
 ## 2. Selected Paper Prototype and Rationale
 
