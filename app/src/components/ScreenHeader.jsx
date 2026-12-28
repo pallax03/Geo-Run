@@ -1,6 +1,7 @@
 import { goBack } from '../router'
 import { ChevronLeft, X } from 'lucide-react'
 import { t } from '../i18n'
+import logoMaskUrl from '../assets/georun-mark.png'
 
 // Reusable top bar for main tabs (title + right action) and sub-screens (back/close + title + right action).
 export default function ScreenHeader({ title, backTo, onBack, closeIcon = false, right, floating = false }) {
@@ -18,8 +19,22 @@ export default function ScreenHeader({ title, backTo, onBack, closeIcon = false,
           <Icon size={22} />
         </button>
       )}
-      <h1 className={`min-w-0 flex-1 truncate font-extrabold tracking-tight ${floating ? 'text-base' : 'text-xl'}`}>
-        {title}
+      <h1 className={`flex min-w-0 flex-1 items-center gap-2 font-extrabold tracking-tight ${floating ? 'text-base' : 'text-xl'}`}>
+        <span
+          aria-hidden="true"
+          className={`${floating ? 'size-5' : 'size-6'} shrink-0 bg-current`}
+          style={{
+            maskImage: `url("${logoMaskUrl}")`,
+            WebkitMaskImage: `url("${logoMaskUrl}")`,
+            maskSize: 'contain',
+            WebkitMaskSize: 'contain',
+            maskPosition: 'center',
+            WebkitMaskPosition: 'center',
+            maskRepeat: 'no-repeat',
+            WebkitMaskRepeat: 'no-repeat',
+          }}
+        />
+        <span className="truncate">{title}</span>
       </h1>
       {right}
     </>
