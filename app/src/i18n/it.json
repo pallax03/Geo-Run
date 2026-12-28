@@ -1,4 +1,28 @@
 {
+  "flow": {
+    "generate": "Genera percorso libero",
+    "continue": "Salva e continua",
+    "setup": "Configura il tuo profilo",
+    "edit": "Preferenze giornaliere",
+    "name": "Nome",
+    "lighting": "Preferisco percorsi illuminati",
+    "fountains": "Preferisco percorsi con fontanelle",
+    "sidewalkOnly": "Solo marciapiedi",
+    "friends": "Configura il profilo per aggiungere amici.",
+    "start": "Inizia la tua prima corsa",
+    "empty": "Le tue corse appariranno qui.",
+    "all": "Vedi tutte",
+    "activity": "Attività",
+    "repeat": "Inizia questo percorso",
+    "demo": "Ripristina demo con amici e percorsi",
+    "clear": "Riparti da zero",
+    "confirm": "I dati locali verranno sostituiti. Continuare?",
+    "saved": "Usa la stella per salvare un percorso.",
+    "missing": "Questo contenuto non è più disponibile.",
+    "short": "Traccia troppo breve per ripetere il percorso.",
+    "guest": "Esplora i percorsi o registra la tua corsa libera.",
+    "history": "Le tue attività"
+  },
   "app": {
     "name": "GeoRun",
     "subtitle": "La tua prossima corsa, a partire dal tempo che hai."
@@ -15,15 +39,16 @@
     "min": "min",
     "you": "Tu",
     "goHome": "Torna alla home",
-    "save": "Salva"
+    "save": "Salva",
+    "hour": "h"
   },
   "home": {
     "title": "Attività di oggi",
     "pill": "IL MIO ALLENAMENTO",
     "todayCard": "Corsa di oggi",
     "status": "IN PROGRAMMA",
-    "targetDist": "Distanza obiettivo",
-    "maxTime": "Tempo massimo",
+    "targetDist": "Distanza",
+    "maxTime": "Tempo stimato",
     "openToday": "Apri la corsa di oggi",
     "recent": "Attività recenti",
     "recentTag": "ULTIME CORSE"
@@ -44,16 +69,13 @@
   "routes": {
     "header": "Percorso",
     "preview": "ANTEPRIMA",
-    "estimated": "{n} min stimati · {km} km · ↑ {elev} m",
-    "timeQuestion": "Quanto tempo hai?",
-    "timeOption": "Entro {n} min",
-    "edit": "Modifica parametri",
+    "estimated": "{km} km · {time} stimati · ↑ {elev} m",
+    "edit": "Modifica percorso",
     "distance": "Distanza",
     "lighting": "Illuminato",
     "fountains": "Fontanelle",
     "sidewalk": "Solo marciapiedi",
     "regenerate": "Rigenera percorso",
-    "approx": "Mostro il percorso più vicino",
     "start": "Inizia percorso",
     "air": "Qualità aria",
     "traffic": "Traffico",
@@ -62,13 +84,33 @@
       "excellent": "Ottima",
       "good": "Buona",
       "poor": "Scarsa"
-    }
+    },
+    "preferences": "Preferenze percorso",
+    "increase": "Aumenta distanza",
+    "decrease": "Riduci distanza",
+    "more": {
+      "lighting": "Più illuminazione",
+      "fountains": "Più fontanelle"
+    },
+    "less": {
+      "lighting": "Meno illuminazione",
+      "fountains": "Meno fontanelle"
+    },
+    "hint": "Usa + o − rispetto al percorso attuale.",
+    "updated": "Percorso aggiornato",
+    "same": "Il percorso attuale è già il più adatto alle tue preferenze.",
+    "gap": "Richiesti {requested} km, proposti {actual} km.",
+    "missed": "Preferenze non soddisfatte",
+    "points": "punti",
+    "lightShort": "Luce",
+    "sidewalkHint": "Almeno il 90% su marciapiede"
   },
   "run": {
     "leave": "Abbandonare la corsa?",
     "leaveHint": "Se abbandoni, perderai i progressi di questa corsa.",
     "continue": "Continua la corsa",
     "abandon": "Abbandona",
+    "recording": "Registrazione in corso",
     "freeName": "Corsa libera",
     "straight": "Vai dritto",
     "detourTurn": "Prosegui dritto",
@@ -78,6 +120,9 @@
     "pace": "Passo medio",
     "remaining": "{n} min rimanenti",
     "arrived": "Arrivato!",
+    "showControls": "Mostra comandi corsa",
+    "hideControls": "Nascondi comandi corsa",
+    "paused": "In pausa",
     "pause": "Pausa",
     "resume": "Riprendi",
     "finish": "Termina corsa",
@@ -103,13 +148,15 @@
     "empty": "Nessuna corsa da riepilogare"
   },
   "friends": {
+    "demoGenerate": "Genera attività demo",
+    "privateTitle": "Corsa condivisa",
+    "hiddenStats": "Prestazioni nascoste",
+    "privateRoute": "Il percorso completo non è condiviso.",
     "header": "Amici",
-    "search": "Cerca un amico...",
+    "search": "Cerca o aggiungi un amico",
     "count": "Amici trovati: {n}",
     "newActivity": "Nuove attività",
-    "add": "Aggiungi amico",
-    "addPlaceholder": "Nome amico",
-    "addConfirm": "Aggiungi",
+    "add": "Aggiungi {name}",
     "badgesVisible": "{n} badge visibili",
     "shared": "Attività condivise",
     "remove": "Rimuovi dagli amici",
@@ -122,10 +169,10 @@
     "title": "Profilo",
     "friendsCount": "{n} amici",
     "badges": "Badge",
-    "badgesHidden": "Nascosti dalle impostazioni privacy",
     "history": "Attività recenti",
     "settings": "Impostazioni",
-    "empty": "Nessuna corsa salvata"
+    "empty": "Nessuna corsa salvata",
+    "noBadges": "Nessun badge ottenuto"
   },
   "badges": {
     "streak-3": "Costanza",
@@ -138,28 +185,29 @@
   "settings": {
     "header": "Impostazioni",
     "privacySection": "Privacy e condivisione",
-    "privacyHint": "Vale per tutte le tue corse e i badge.",
     "visibility": {
       "onlyMe": "Solo io",
-      "friends": "Amici stretti",
+      "friends": "Amici",
       "public": "Pubblico"
     },
-    "showMap": "Mostra mappa percorso",
-    "showPerf": "Mostra passo e FC",
-    "hideEndpoints": "Nascondi inizio e fine",
-    "showBadges": "Mostra badge agli amici",
-    "preview": "Anteprima live",
-    "mapHidden": "Mappa nascosta",
-    "endpointsMasked": "Inizio/fine oscurati",
-    "perfHidden": "Passo e FC nascosti",
+    "showMap": "Percorso",
+    "showPerf": "Prestazioni",
+    "showBadges": "Badge",
+    "preview": {
+      "onlyMe": "Visibile solo a te",
+      "friends": "Anteprima per gli amici",
+      "public": "Anteprima pubblica"
+    },
     "appearance": "Aspetto",
     "darkMode": "Tema scuro",
     "notifications": "Notifiche",
-    "autoReroute": "Ricalcolo automatico percorso",
+    "autoReroute": "Ricalcolo automatico",
     "runReminders": "Promemoria corsa",
     "data": "Dati",
-    "reset": "Reset dati demo",
-    "resetConfirm": "Ripristinare tutti i dati demo?"
+    "reset": "Ripristina demo",
+    "resetConfirm": "Ripristinare tutti i dati demo?",
+    "metrics": "Tempo, passo e battito",
+    "private": "Le tue attività sono private."
   },
   "error": {
     "title": "Qualcosa è andato storto",
