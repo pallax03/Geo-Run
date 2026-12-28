@@ -1,7 +1,7 @@
 \begin{titlepage}
 \phantomsection
 \centering
-\refstepcounter{section}\addcontentsline{toc}{section}{\protect\numberline{1}Project information}
+\addcontentsline{toc}{section}{Project information}
 {\Large\bfseries \university\par}
 {\color{pine}\rule{\linewidth}{.8pt}\par}
 {\large\programme\par}
@@ -18,8 +18,10 @@
 Plan an urban run around the time you have, adapt when the route changes and decide which parts of your progress to share.
 \end{minipage}
 \vfill
-{\large\bfseries Group \groupname\par}
-\medskip
+\ifdefined\groupname
+  {\large\bfseries Group \groupname\par}
+  \medskip
+\fi
 {\renewcommand{\arraystretch}{1.8}
 \begin{tabularx}{\linewidth}{@{}l X p{30mm}@{}}
 \toprule

@@ -4,8 +4,8 @@ From this directory run **make build** with Docker and Make. The only output is
 [the PDF](build/Geo-Run-Final-Report.pdf). Run **make clean** to remove it.
 
 Edit metadata.tex and the English section files. Add recruitment and consent
-details in section 3, the actual study protocol, methods, results and changes
-in section 8 and team reflections in section 9. Before submission check the
+details in section 2, the actual study protocol, methods, results and changes
+in section 7 and team reflections in section 8. Before submission check the
 Figma link without signing in, deposit the PDF in the group repository and
 submit on Virtuale at least seven days before the exam.
 
