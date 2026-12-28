@@ -1,7 +1,7 @@
 import { goBack } from '../router'
 import { ChevronLeft, X } from 'lucide-react'
 import { t } from '../i18n'
-import logoMaskUrl from '../assets/georun-mark.png'
+import logoMaskUrl from '../assets/georun-logo.png'
 
 // Reusable top bar for main tabs (title + right action) and sub-screens (back/close + title + right action).
 export default function ScreenHeader({ title, backTo, onBack, closeIcon = false, right, floating = false }) {
