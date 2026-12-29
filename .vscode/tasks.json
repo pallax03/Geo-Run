@@ -3,22 +3,11 @@
   "tasks": [
     {
       "label": "Build Report PDF (Docker)",
-      "type": "shell",
-      "command": "docker build -t geo-report - < report/Dockerfile && mkdir -p report/build && docker run --rm --network none --user \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"${workspaceFolder}/report:/workspace:ro\" -v \"${workspaceFolder}/report/build:/out\" geo-report sh -ec 'mkdir /tmp/tex; latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/tex main.tex; ! grep -E \"undefined references|Reference .* undefined|Overfull .hbox|Overfull .vbox|Missing character\" /tmp/tex/main.log || exit 1; pdfinfo /tmp/tex/main.pdf; cp /tmp/tex/main.pdf /out/Geo-Run-Final-Report.pdf'",
+      "type": "process",
+      "command": "docker",
+      "args": ["build", "--target", "report", "--output", "type=local,dest=build", "."],
       "options": {
-        "shell": {
-          "executable": "sh",
-          "args": ["-c"]
-        }
-      },
-      "windows": {
-        "command": "cmd /c \"docker build -t geo-report - < report\\Dockerfile\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; New-Item -ItemType Directory -Force -Path report\\build | Out-Null; docker run --rm --network none -e HOME=/tmp -v \"${workspaceFolder}\\report:/workspace:ro\" -v \"${workspaceFolder}\\report\\build:/out\" geo-report sh -ec 'mkdir /tmp/tex; latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/tex main.tex; ! grep -E \"undefined references|Reference .* undefined|Overfull .hbox|Overfull .vbox|Missing character\" /tmp/tex/main.log || exit 1; pdfinfo /tmp/tex/main.pdf; cp /tmp/tex/main.pdf /out/Geo-Run-Final-Report.pdf'",
-        "options": {
-          "shell": {
-            "executable": "powershell.exe",
-            "args": ["-NoProfile", "-Command"]
-          }
-        }
+        "cwd": "${workspaceFolder}"
       },
       "group": {
         "kind": "build",
@@ -32,9 +21,41 @@
       }
     },
     {
+      "label": "Build Usability Testing PDF (Docker)",
+      "type": "process",
+      "command": "docker",
+      "args": ["build", "--target", "usability", "--output", "type=local,dest=build", "."],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Build Both PDFs (Docker)",
+      "type": "process",
+      "command": "docker",
+      "args": ["build", "--target", "documents", "--output", "type=local,dest=build", "."],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
       "label": "Clean Report PDF",
       "type": "shell",
-      "command": "rm -f report/build/Geo-Run-Final-Report.pdf",
+      "command": "rm -f build/Geo-Run-Final-Report.pdf",
       "options": {
         "shell": {
           "executable": "sh",
@@ -42,7 +63,7 @@
         }
       },
       "windows": {
-        "command": "Remove-Item -Force -ErrorAction SilentlyContinue report\\build\\Geo-Run-Final-Report.pdf",
+        "command": "Remove-Item -Force -ErrorAction SilentlyContinue build\\Geo-Run-Final-Report.pdf",
         "options": {
           "shell": {
             "executable": "powershell.exe",
