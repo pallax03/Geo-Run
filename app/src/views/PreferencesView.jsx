@@ -33,7 +33,12 @@ export default function PreferencesView({ setup = false, startAfterSave = false 
           <input required autoComplete="name" className="input mt-2 h-12 w-full rounded-full"
             value={name} onChange={event => setName(event.target.value)} />
         </label>}
-        {showPreferences && <DailyPreferences prefs={prefs} onChange={setPrefs} />}
+        {showPreferences && (
+          <section aria-labelledby="run-goal-title" className="space-y-2">
+            <h2 id="run-goal-title" className="font-semibold">{t('flow.goal')}</h2>
+            <DailyPreferences prefs={prefs} onChange={setPrefs} />
+          </section>
+        )}
         <button disabled={setup && !name.trim()} className="btn btn-primary btn-block min-h-12 rounded-full">
           {t(startAfterSave ? 'flow.continue' : 'common.save')}
         </button>

@@ -3,7 +3,7 @@ import { t } from '../i18n'
 
 export default function DailyPreferences({ prefs, onChange }) {
   return (
-    <div className="rounded-3xl bg-base-100 px-3 pb-1">
+    <div className="rounded-3xl bg-base-100 px-3 pt-3 pb-1">
       <div className="mb-1 rounded-3xl bg-base-200 p-2">
         <DistanceControl km={prefs.distanceKm} onChange={distanceKm => onChange({ ...prefs, distanceKm })} />
       </div>
