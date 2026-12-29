@@ -1,7 +1,12 @@
 # Geo-Run final report
 
-From this directory run **make build** with Docker and Make. The only output is
-[the PDF](build/Geo-Run-Final-Report.pdf). Run **make clean** to remove it.
+From the repository root, use Docker with BuildKit to export [the report](../build/Geo-Run-Final-Report.pdf).
+
+```sh
+docker build --target report --output type=local,dest=build .
+```
+
+Use target `documents` to also build the [smartphone protocol](../A5/usability-test/README.md). The root Dockerfile supplies LaTeX, fonts and PDF checks.
 
 Edit metadata.tex and the English section files. Add recruitment and consent
 details in section 2, the actual study protocol, methods, results and changes
@@ -16,23 +21,14 @@ submit on Virtuale at least seven days before the exam.
   E2 and X1 to Alex's.
 - A2 task analysis, storyboards and the seven phone and five watch sheets.
 - A4 fixed frames and public Figma link. A5 application screenshots use demo data.
-- The Dockerfile extends the supplied A5 example. All required assets live here.
 
 ## Publication
 
-Push only to the report branch of pallax03/Geo-Run. Review every added image,
-quotation and PDF link before pushing. The prerelease is public. Do not include
-personal records, signatures or recognisable participant photos. The release tag
-points to a separate empty tree so GitHub source archives exclude course files.
-The release notes identify the actual build commit. The repository itself retains
-its existing history. Keep a copy of this folder and the compiled PDF before
-retiring the fork.
+On the temporary fork, open pull requests against `report` for review. Changes to the document inputs or workflow build both PDFs as separate seven-day artifacts. Only pushes to `report` and manual runs on that branch update the [public prerelease](https://github.com/pallax03/Geo-Run/releases/tag/report-latest). A failed build leaves the previous PDFs available. The release tag points to an empty tree. Its notes identify the actual build commit.
+
+Review the PDFs before pushing, including title-page contact details, links, photos and quotes. Keep participant records and signed forms out of the sources and uploads. The usability document is a public blank template.
 
 ## Moving the report
 
-Copy this directory without build/ to the group repository. Run make build
-inside the copy. All figures and links are local to the LaTeX project.
-Update appURL in metadata.tex before retiring the temporary site. This changes
-both the printed link and QR code. Set protocolURL and academicYear when known.
-Only Alex's university email and student ID are included in the public report. The layout draws on
+Keep both source directories, the root Dockerfile and .dockerignore together. Before retiring the fork, update `appURL` and `protocolURL` in metadata.tex to the permanent destinations, rebuild, and verify the QR code and links. The layout draws on
 https://github.com/unibo-disi-cesena/thesis-template (CC0).
