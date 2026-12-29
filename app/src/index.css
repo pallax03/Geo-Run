@@ -4,33 +4,32 @@
   themes: false;
 }
 
-/* Monochrome Apple Maps-inspired themes matching A4/fixed/*.png */
 @plugin "daisyui/theme" {
   name: "georun-light";
   default: true;
   color-scheme: light;
 
   --color-base-100: #ffffff;
-  --color-base-200: #f4f4f5;
-  --color-base-300: #e4e4e7;
-  --color-base-content: #141414;
+  --color-base-200: #f1f6ef;
+  --color-base-300: #dce8da;
+  --color-base-content: #183629;
 
-  --color-primary: #141414;
-  --color-primary-content: #ffffff;
-  --color-secondary: #f4f4f5;
-  --color-secondary-content: #141414;
-  --color-accent: #141414;
+  --color-primary: #b9ef68;
+  --color-primary-content: #1b3423;
+  --color-secondary: #e4f0dc;
+  --color-secondary-content: #244b35;
+  --color-accent: #2f8053;
   --color-accent-content: #ffffff;
-  --color-neutral: #141414;
+  --color-neutral: #183629;
   --color-neutral-content: #ffffff;
 
-  --color-info: #2563eb;
+  --color-info: #2876a8;
   --color-info-content: #ffffff;
-  --color-success: #16a34a;
+  --color-success: #28734b;
   --color-success-content: #ffffff;
-  --color-warning: #d97706;
+  --color-warning: #98610b;
   --color-warning-content: #ffffff;
-  --color-error: #dc2626;
+  --color-error: #b83e36;
   --color-error-content: #ffffff;
 
   --radius-selector: 9999px;
@@ -46,28 +45,28 @@
   prefersdark: true;
   color-scheme: dark;
 
-  --color-base-100: #18181b;
-  --color-base-200: #0f0f10;
-  --color-base-300: #27272a;
-  --color-base-content: #f4f4f5;
+  --color-base-100: #172820;
+  --color-base-200: #101d17;
+  --color-base-300: #2a4134;
+  --color-base-content: #e9f2e7;
 
-  --color-primary: #f4f4f5;
-  --color-primary-content: #0f0f10;
-  --color-secondary: #27272a;
-  --color-secondary-content: #f4f4f5;
-  --color-accent: #f4f4f5;
-  --color-accent-content: #0f0f10;
-  --color-neutral: #27272a;
-  --color-neutral-content: #f4f4f5;
+  --color-primary: #b9ef68;
+  --color-primary-content: #1b3423;
+  --color-secondary: #263d30;
+  --color-secondary-content: #e4f0dc;
+  --color-accent: #8bcf9d;
+  --color-accent-content: #14281d;
+  --color-neutral: #263d30;
+  --color-neutral-content: #e9f2e7;
 
-  --color-info: #60a5fa;
-  --color-info-content: #0f0f10;
-  --color-success: #4ade80;
-  --color-success-content: #0f0f10;
-  --color-warning: #fbbf24;
-  --color-warning-content: #0f0f10;
-  --color-error: #f87171;
-  --color-error-content: #0f0f10;
+  --color-info: #83bff2;
+  --color-info-content: #142535;
+  --color-success: #8bcf9d;
+  --color-success-content: #14281d;
+  --color-warning: #f2c56b;
+  --color-warning-content: #33240a;
+  --color-error: #f18e83;
+  --color-error-content: #351513;
 
   --radius-selector: 9999px;
   --radius-field: 0.75rem;

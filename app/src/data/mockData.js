@@ -8,6 +8,13 @@ export const USER = {
   initials: 'T',
 }
 
+// Demo movement only. This loop is never offered as a planned route.
+export const FREE_RUN_CIRCUIT = [
+  [44.1400, 12.2470], [44.1411, 12.2486], [44.1418, 12.2479],
+  [44.1429, 12.2496], [44.1441, 12.2478], [44.1436, 12.2468],
+  [44.1442, 12.2456], [44.1426, 12.2439], [44.1400, 12.2470],
+]
+
 export const ROUTES = [
   {
     id: 'giardini',
@@ -70,10 +77,6 @@ export const ROUTES = [
 
 export const DEFAULT_PREFS = {
   routeId: 'ippodromo',
-  availableMin: 30,
-  distanceKm: 5,
-  minLightingPct: 80,
-  minFountains: 2,
   sidewalkOnly: false,
 }
 
@@ -82,7 +85,6 @@ export const DEFAULT_SETTINGS = {
     visibility: 'friends', // 'onlyMe' | 'friends' | 'public'
     showMap: true,
     showPerf: true,
-    hideEndpoints: false,
     showBadges: true,
   },
   notifications: {
@@ -145,4 +147,13 @@ export const SEED_FRIENDS = [
       { id: 'mf-1', title: 'Centro e Rocca', date: '2026-12-17T07:45:00', distanceKm: 4.2, durationSec: 1540 },
     ],
   },
+]
+
+export const DEMO_PROFILES = [
+  { id: 'demo-luca', name: 'Luca Conti', initials: 'L', badgeCount: 2, sharedActivities: [] },
+  { id: 'demo-elena', name: 'Elena Moretti', initials: 'E', badgeCount: 4, sharedActivities: [] },
+  { id: 'demo-matteo', name: 'Matteo Ricci', initials: 'M', badgeCount: 1, sharedActivities: [] },
+  { id: 'demo-chiara', name: 'Chiara Fontana', initials: 'C', badgeCount: 3, sharedActivities: [] },
+  { id: 'demo-davide', name: 'Davide Rinaldi', initials: 'D', badgeCount: 2, sharedActivities: [] },
+  { id: 'demo-giada', name: 'Giada Marchetti', initials: 'G', badgeCount: 3, sharedActivities: [] },
 ]

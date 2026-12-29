@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { actions } from './store/useAppStore'
 
 // Keep hash URLs for static hosting. Only follow history entries owned by GeoRun.
-const pathFromUrl = () => window.location.hash.slice(1) || '/'
+const pathFromUrl = () => window.location.hash.slice(1) || '/welcome'
 const listeners = new Set()
 const positions = new Map()
 const entry = (path, depth) => ({ path, depth, key: Math.random().toString(36).slice(2) })
@@ -14,10 +14,10 @@ function initialPage() {
   const path = pathFromUrl()
   const saved = history.state?.geoRun
   if (saved?.path === path) return saved
-  const parents = path === '/settings' ? ['/profile']
+  const parents = path === '/settings/preview' || path === '/settings' ? ['/profile']
     : path.startsWith('/friend/') ? ['/friends']
     : path === '/run/free' ? ['/runs'] : []
-  const paths = path === '/' ? ['/'] : ['/', ...parents, path]
+  const paths = path === '/' || path === '/welcome' ? [path] : ['/', ...parents, path]
   let page
   paths.forEach((url, depth) => {
     page = entry(url, depth)
@@ -71,6 +71,12 @@ function onTraversal() {
   const path = pathFromUrl()
   let page = history.state?.geoRun
   if (page?.key === current.key && path === current.path) return
+  // Back dismisses an open editor before leaving its preview.
+  if (/^\/(route|generated|today)\//.test(current.path) && page?.depth < current.depth &&
+      actions.cancelEdit(current.path.split('/')[2])) {
+    write(current, false)
+    return
+  }
   // A run can only be resumed while its HUD is mounted. Leaving a
   // summary saves it, so neither screen is valid on a later traversal.
   if (page?.path === path && (path.startsWith('/run/') || path === '/summary')) {

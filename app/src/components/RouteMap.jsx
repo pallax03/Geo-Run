@@ -10,17 +10,21 @@ const TILES = {
 
 const NO_POINTS = []
 
-const fountainIcon = L.divIcon({
-  className: '',
-  html: '<div style="width:22px;height:22px;border-radius:9999px;background:#fff;border:1.5px solid #141414;display:grid;place-items:center;box-shadow:0 1px 4px #0003"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>',
-  iconSize: [22, 22],
-  iconAnchor: [11, 11],
-})
+const fountainIcon = (dark) => {
+  const surface = dark ? '#172820' : '#ffffff'
+  const ink = dark ? '#b9ef68' : '#2f8053'
+  return L.divIcon({
+    className: '',
+    html: `<div style="width:22px;height:22px;border-radius:9999px;background:${surface};border:1.5px solid ${ink};display:grid;place-items:center;box-shadow:0 1px 4px #0003"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
+  })
+}
 
-const startIcon = (symbol) =>
+const startIcon = (symbol, dark) =>
   L.divIcon({
     className: '',
-    html: `<div style="width:28px;height:28px;border-radius:9999px;background:#141414;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:13px;font-weight:700;box-shadow:0 2px 6px #0004">${symbol}</div>`,
+    html: `<div style="width:28px;height:28px;border-radius:9999px;background:${dark ? '#b9ef68' : '#2f8053'};color:${dark ? '#1b3423' : '#ffffff'};border:2px solid ${dark ? '#172820' : '#ffffff'};display:grid;place-items:center;font-size:13px;font-weight:700;box-shadow:0 2px 6px #0004">${symbol}</div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   })
@@ -74,10 +78,23 @@ export default function RouteMap({
     const layers = layersRef.current
     if (!layers) return
     layers.clearLayers()
-    if (!path?.length) return
+    if (!path?.length && !walkedPath?.length) return
 
-    const ink = dark ? '#f4f4f5' : '#141414'
-    const muted = dark ? '#71717a' : '#737373'
+    const ink = dark ? '#b9ef68' : '#2f8053'
+    const muted = dark ? '#8ca896' : '#769182'
+
+    if (!path?.length) {
+      // Free runs have no future geometry, POIs or destination.
+      if (walkedPath.length > 1) {
+        L.polyline(walkedPath, { color: ink, weight: 5, lineJoin: 'round' }).addTo(layers)
+        L.marker(walkedPath[0], { icon: startIcon('&#9873;', dark) }).addTo(layers)
+      }
+      if (!fittedRef.current) {
+        mapRef.current.setView(runner, 16, { animate: false })
+        fittedRef.current = true
+      }
+      return
+    }
 
     if (previewPath?.length) {
       L.polyline(previewPath, { color: ink, weight: 5, opacity: 0.9, dashArray: '8 8', lineJoin: 'round' }).addTo(layers)
@@ -90,11 +107,12 @@ export default function RouteMap({
       L.polyline(walkedPath, { color: muted, weight: 5, opacity: 0.9, lineJoin: 'round' }).addTo(layers)
     }
 
-    L.marker(path[0], { icon: startIcon(endMarker ? '&#10003;' : '&#9873;') }).addTo(layers)
-    fountains.forEach((p) => L.marker(p, { icon: fountainIcon }).addTo(layers))
+    L.marker(endMarker ? path.at(-1) : path[0], { icon: startIcon(endMarker ? '&#10003;' : '&#9873;', dark) }).addTo(layers)
+    fountains.forEach((p) => L.marker(p, { icon: fountainIcon(dark) }).addTo(layers))
 
     if (!followRunner) {
       mapRef.current.fitBounds(L.latLngBounds(path), {
+        maxZoom: 17,
         paddingTopLeft: [36, paddingTop],
         paddingBottomRight: [36, paddingBottom],
         animate: false,
@@ -108,14 +126,15 @@ export default function RouteMap({
   useEffect(() => {
     if (!runner || !mapRef.current) return
     if (!runnerRef.current) {
-      runnerRef.current = L.marker(runner, { icon: startIcon('&#8593;') }).addTo(mapRef.current)
+      runnerRef.current = L.marker(runner, { icon: startIcon('&#8593;', dark) }).addTo(mapRef.current)
     } else {
       runnerRef.current.setLatLng(runner)
+      runnerRef.current.setIcon(startIcon('&#8593;', dark))
     }
     if (followRunner) {
       mapRef.current.setView(runner, 16, { animate: true, duration: 0.6 })
     }
-  }, [runner, followRunner])
+  }, [runner, followRunner, dark])
 
   return <div ref={containerRef} className={className} />
 }

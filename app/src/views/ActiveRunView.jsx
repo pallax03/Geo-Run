@@ -1,12 +1,13 @@
+import RunDrawer from '../components/RunDrawer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ArrowUp, Clock, Pause, Play, Square, Shuffle, CornerUpRight, ChevronDown } from 'lucide-react'
+import { ChevronLeft, ArrowUp, Clock, Shuffle, CornerUpRight } from 'lucide-react'
 import RouteMap from '../components/RouteMap'
-import { REROUTE, USER_PACE_SEC_PER_KM } from '../data/mockData'
+import { FREE_RUN_CIRCUIT, REROUTE, USER_PACE_SEC_PER_KM } from '../data/mockData'
 import { t } from '../i18n'
 import { goBack, navigate, protectRun } from '../router'
 import { useAppStore } from '../store/useAppStore'
-import { formatDuration, formatKm, formatPace } from '../utils/format'
-import { buildDetour, kmToNextTurn, pathLengthKm, pathUpToKm, pointAtKm } from '../utils/geo'
+import { formatKm } from '../utils/format'
+import { circuitTrace, buildDetour, kmToNextTurn, pathLengthKm, pathUpToKm } from '../utils/geo'
 import { getRoute } from '../utils/routes'
 
 const SIM_SPEED = 20 // 1 real s = 20 simulated s
@@ -16,8 +17,8 @@ const RECALC_DURATION_MS = 2200
 export default function ActiveRunView({ routeId }) {
   const [state] = useAppStore()
   const isFree = routeId === 'free'
-  const route = isFree ? getRoute(state.routeId) : getRoute(routeId) ?? getRoute(state.routeId)
-  if (!route) {
+  const route = isFree ? null : getRoute(routeId, state.tracks)
+  if (!isFree && !route) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-8">
         <p className="font-semibold">{t('run.noRun')}</p>
@@ -27,7 +28,7 @@ export default function ActiveRunView({ routeId }) {
   }
   return (
     <ActiveRun
-      route={isFree ? { ...route, name: t('run.freeName') } : route}
+      route={route}
       dark={state.theme === 'georun-dark'}
       autoReroute={state.notifications.autoReroute}
     />
@@ -35,6 +36,7 @@ export default function ActiveRunView({ routeId }) {
 }
 
 function ActiveRun({ route, dark, autoReroute }) {
+  const free = !route
   const [, actions] = useAppStore()
   const exitDialog = useRef(null)
   const release = useRef(null)
@@ -51,22 +53,24 @@ function ActiveRun({ route, dark, autoReroute }) {
 
   const [elapsedSec, setElapsedSec] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [drawerOpen, setDrawerOpen] = useState(true)
   const [rerouteState, setRerouteState] = useState('idle') // idle | recalculating | rerouted
   const recalcTimerRef = useRef(null)
 
-  const detour = useMemo(() => buildDetour(route.path), [route])
+  const planned = route?.path
+  const detour = useMemo(() => planned && buildDetour(planned), [planned])
   const rerouted = rerouteState === 'rerouted'
   const recalculating = rerouteState === 'recalculating'
-  const activePath = rerouted ? detour.path : route.path
-  const totalKm = useMemo(() => pathLengthKm(activePath), [activePath])
-  const extraKm = useMemo(() => Math.max(0, pathLengthKm(detour.path) - pathLengthKm(route.path)), [detour, route])
+  const activePath = rerouted ? detour.path : planned
+  const totalKm = free ? Infinity : pathLengthKm(activePath)
+  const extraKm = rerouted ? Math.max(0, totalKm - pathLengthKm(planned)) : 0
   const distanceKm = Math.min(totalKm, elapsedSec / USER_PACE_SEC_PER_KM)
-  const runner = useMemo(() => pointAtKm(activePath, distanceKm), [activePath, distanceKm])
-  const walkedPath = useMemo(() => pathUpToKm(activePath, distanceKm), [activePath, distanceKm])
+  const walkedPath = useMemo(() => free
+    ? circuitTrace(FREE_RUN_CIRCUIT, distanceKm)
+    : pathUpToKm(activePath, distanceKm), [free, activePath, distanceKm])
+  const runner = walkedPath.at(-1)
   const arrived = distanceKm >= totalKm
-  const nextTurnM = Math.round(kmToNextTurn(activePath, distanceKm) * 1000)
-  const remainingMin = Math.max(0, Math.round(((totalKm - distanceKm) * USER_PACE_SEC_PER_KM) / 60))
+  const nextTurnM = free ? null : Math.round(kmToNextTurn(activePath, distanceKm) * 1000)
+  const remainingMin = free ? null : Math.max(0, Math.round(((totalKm - distanceKm) * USER_PACE_SEC_PER_KM) / 60))
 
   useEffect(() => {
     if (paused || arrived) return
@@ -84,25 +88,31 @@ function ActiveRun({ route, dark, autoReroute }) {
   }, [])
 
   useEffect(() => {
-    if (!autoReroute) return
+    if (free || arrived || totalKm < 1 || !autoReroute) return
     const id = setTimeout(triggerReroute, REROUTE_DELAY_MS)
     return () => clearTimeout(id)
-  }, [autoReroute, triggerReroute])
+  }, [free, arrived, totalKm, autoReroute, triggerReroute])
 
   useEffect(() => () => clearTimeout(recalcTimerRef.current), [])
 
   const finish = () => {
-    actions.finishRun({
+    actions.finishRun(free ? {
+      routeId: 'free',
+      routeName: t('run.freeName'),
+      distanceKm,
+      durationSec: elapsedSec,
+      path: walkedPath,
+    } : {
       routeId: route.id,
       routeName: route.name,
-      distanceKm: Math.max(distanceKm, 0.1),
-      durationSec: Math.max(elapsedSec, 20),
+      distanceKm,
+      durationSec: elapsedSec,
       avgHr: 145 + Math.round(Math.random() * 10),
       lightingPct: route.lightingPct,
       fountains: route.fountains.length,
       detour: rerouted,
       extraKm: rerouted ? extraKm : 0,
-      path: activePath,
+      path: walkedPath,
     })
     navigate('/summary', { replace: true })
   }
@@ -113,7 +123,7 @@ function ActiveRun({ route, dark, autoReroute }) {
         path={activePath}
         walkedPath={walkedPath}
         previewPath={recalculating ? detour.path : undefined}
-        fountains={route.fountains}
+        fountains={route?.fountains}
         runner={runner}
         followRunner
         dark={dark}
@@ -136,97 +146,59 @@ function ActiveRun({ route, dark, autoReroute }) {
           <button className="btn btn-ghost btn-circle size-11" aria-label={t('nav.back')} onClick={() => exitDialog.current.showModal()}>
             <ChevronLeft size={22} />
           </button>
-          {recalculating ? (
-            <span className="loading loading-spinner loading-md shrink-0" />
+          {free ? (
+            <div>
+              <p className="font-extrabold">{t('run.freeName')}</p>
+              <p className="text-xs">{t(paused ? 'run.paused' : 'run.recording')}</p>
+            </div>
           ) : (
-            <ArrowUp size={28} strokeWidth={2.5} className="shrink-0" />
-          )}
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-base font-extrabold leading-tight">
-              {recalculating
-                ? t('run.recalculating')
-                : t(rerouted ? 'run.detourTurn' : 'run.straight')}
-            </p>
-            <p className="text-xs opacity-75">
-              {recalculating ? t('run.onStreet', { street: REROUTE.street }) : t('run.ahead', { m: nextTurnM })}
-            </p>
-          </div>
-          {rerouteState === 'idle' && (
-            <button
-              className="btn btn-ghost btn-circle btn-sm min-h-11 min-w-11 text-neutral-content/75"
-              onClick={triggerReroute}
-              aria-label={t('run.simulate')}
-              title={t('run.simulate')}
-            >
-              <Shuffle size={18} />
-            </button>
+            <>
+              {recalculating ? (
+                <span className="loading loading-spinner loading-md shrink-0" />
+              ) : (
+                <ArrowUp size={28} strokeWidth={2.5} className="shrink-0" />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-base font-extrabold leading-tight">
+                  {recalculating
+                    ? t('run.recalculating')
+                    : t(rerouted ? 'run.detourTurn' : 'run.straight')}
+                </p>
+                <p className="text-xs opacity-75">
+                  {recalculating ? t('run.onStreet', { street: REROUTE.street }) : t('run.ahead', { m: nextTurnM })}
+                </p>
+              </div>
+              {!arrived && totalKm >= 1 && rerouteState === 'idle' && (
+                <button
+                  className="btn btn-ghost btn-circle btn-sm min-h-11 min-w-11 text-neutral-content/75"
+                  onClick={triggerReroute}
+                  aria-label={t('run.simulate')}
+                  title={t('run.simulate')}
+                >
+                  <Shuffle size={18} />
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
 
-      {/* Collapsible bottom HUD drawer */}
-      <div className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-[430px] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="rounded-3xl border border-base-300/60 bg-base-100/90 shadow-xl backdrop-blur-md transition-all duration-300">
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((o) => !o)}
-            aria-expanded={drawerOpen}
-            className="flex min-h-11 w-full items-center justify-between px-4 pt-2.5 pb-2"
-          >
-            <span className="h-1 w-10 rounded-full bg-base-300" aria-hidden="true" />
-            <span className="flex items-center gap-2 text-xs font-bold tabular-nums text-base-content/70">
-              {!drawerOpen && `${formatDuration(elapsedSec)} · ${formatKm(distanceKm)} ${t('common.km')}`}
-              <ChevronDown size={16} className={`transition-transform duration-300 ${drawerOpen ? '' : 'rotate-180'}`} />
-            </span>
-          </button>
-
-          <div
-            className={`grid transition-all duration-300 ease-out ${drawerOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
-          >
-            <div className="overflow-hidden">
-              <div className="max-h-[60dvh] space-y-3 overflow-y-auto px-4 pb-4">
-                {rerouted && (
-                  <div className="flex items-center gap-2.5 rounded-2xl bg-base-200/90 px-3 py-2 text-xs">
-                    <CornerUpRight size={16} className="shrink-0" />
-                    <div>
-                      <p className="font-bold">{t('run.detourActive')}</p>
-                      <p className="text-base-content/60">{t('run.detourDelta', { km: formatKm(extraKm) })}</p>
-                    </div>
-                  </div>
-                )}
-
-                <dl className="grid grid-cols-3 gap-2 rounded-2xl bg-base-200/80 p-3 text-center">
-                  <div>
-                    <dd className="text-xl font-extrabold tabular-nums">{formatDuration(elapsedSec)}</dd>
-                    <dt className="text-[10px] text-base-content/55">{t('run.elapsed')}</dt>
-                  </div>
-                  <div>
-                    <dd className="text-xl font-extrabold tabular-nums">{formatKm(distanceKm)} {t('common.km')}</dd>
-                    <dt className="text-[10px] text-base-content/55">{t('run.distance')}</dt>
-                  </div>
-                  <div>
-                    <dd className="text-xl font-extrabold tabular-nums">{formatPace(distanceKm ? elapsedSec / distanceKm : NaN)}</dd>
-                    <dt className="text-[10px] text-base-content/55">{t('run.pace')}</dt>
-                  </div>
-                </dl>
-
-                <p className="flex items-center gap-1.5 px-1 text-xs font-medium text-base-content/70">
-                  <Clock size={13} /> {arrived ? t('run.arrived') : t('run.remaining', { n: remainingMin })}
-                </p>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <button className="btn btn-outline min-h-12 rounded-2xl" onClick={() => setPaused((p) => !p)}>
-                    {paused ? <Play size={16} /> : <Pause size={16} />} {t(paused ? 'run.resume' : 'run.pause')}
-                  </button>
-                  <button className="btn btn-primary min-h-12 rounded-2xl" onClick={finish}>
-                    <Square size={14} fill="currentColor" /> {t('run.finish')}
-                  </button>
-                </div>
-              </div>
+      <RunDrawer elapsedSec={elapsedSec} distanceKm={distanceKm} paused={paused}
+        onTogglePause={() => setPaused((p) => !p)} onFinish={finish}>
+        {rerouted && (
+          <div className="flex items-center gap-2.5 rounded-2xl bg-base-200/90 px-3 py-2 text-xs">
+            <CornerUpRight size={16} className="shrink-0" />
+            <div>
+              <p className="font-bold">{t('run.detourActive')}</p>
+              <p className="text-base-content/60">{t('run.detourDelta', { km: formatKm(extraKm) })}</p>
             </div>
           </div>
-        </div>
-      </div>
+        )}
+
+        {!free && <p className="flex items-center gap-1.5 px-1 text-xs font-medium text-base-content/70">
+          <Clock size={13} /> {arrived ? t('run.arrived') : t('run.remaining', { n: remainingMin })}
+        </p>}
+      </RunDrawer>
     </div>
   )
 }
