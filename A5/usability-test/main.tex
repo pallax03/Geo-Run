@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\input{metadata}
+\input{preamble}
+\hypersetup{pdftitle={Geo-Run | Usability Testing}}
+\newcommand{\tickbox}{\fbox{\rule{0pt}{1.2ex}\hspace{1.2ex}}}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\section{Usability testing protocol}
+
+Smartphone web app \textbar\ 4 individual sessions \textbar\ 15--20 minutes each
+
+\subsection{Purpose and participants}
+
+Can runners control what friends see, adapt a suggested route and understand a change of direction during a run? Use only the Geo-Run web app on a smartphone. The run is simulated while seated.
+
+Recruit four urban runners of varying experience. Include at most one Unibo student unless the instructor agrees otherwise. Avoid close acquaintances and anyone already familiar with the project, except initial interviewees.
+
+Recruitment method \rule{40mm}{.4pt}\hfill Location \rule{40mm}{.4pt}
+
+\subsection{Before the session}
+
+Use a dedicated phone, the same browser and build, and a working map connection. Have a stopwatch and one copy of the participant sheet ready. Run a short pilot before the first session.
+
+Explain the activities and answer questions. Check that the existing consent form covers this test and obtain a signature before starting. Take only authorised, non-identifying photos. Store signed forms separately.
+
+\subsection{Welcome and think-aloud}
+
+\interview{Grazie per il tuo tempo. Oggi proverai Geo-Run per 15--20 minuti. Stiamo valutando l'app, quindi se qualcosa ti mette in difficoltà è utile saperlo. Puoi fermarti quando vuoi. La corsa è simulata e il tempo scorre più velocemente. Puoi restare qui con il telefono.
+
+Mentre usi l'app, raccontami cosa cerchi, cosa ti aspetti e cosa ti lascia dei dubbi. Quando pensi di aver finito, dimmelo. Hai domande prima di cominciare?}
+
+\subsection{Warm-up}
+
+1. In quale fascia di età rientri?\\
+2. Quanto spesso vai a correre?\\
+3. Quali app usi per correre, se ne usi?
+
+\subsection{During the test}
+
+Read one scenario at a time. Keep the checks out of sight. If the participant goes quiet, ask "A cosa stai pensando?". Avoid hints. Note any help given and record the ease rating immediately after each task.
+
+Use participant codes P01 to P04. Keep names and signatures off the observation sheets.
+
+\clearpage
+\section{Task scenarios}
+
+Read only the italic text aloud. Set up the phone out of sight before each task.
+
+Reset each time via \textsf{Profilo / Impostazioni / Dati / Ripristina demo}. Confirm, apply the setup below and return to Home before handing over the phone.
+
+\subsection{T1 \textbar\ Choose what friends see}
+
+\heading{Setup} Select Pubblico. Turn Percorso and Badge off. Leave Prestazioni on.
+
+\interview{Hai appena finito una corsa e ottenuto un riconoscimento. Vuoi che solo i tuoi amici vedano il percorso e i tuoi riconoscimenti. Preferisci tenere per te il tempo, il passo e la frequenza cardiaca. Configura l'app e raccontami cosa vedranno i tuoi amici.}
+
+{\small \tickbox~Audience is Amici.    \tickbox~Percorso and Badge are on.    \tickbox~Prestazioni is off.\\
+\tickbox~Participant correctly describes what friends can see in the preview.\par}
+
+Settings persist across activities. The preview still shows distance. No message is sent.
+
+\subsection{T2 \textbar\ Shorten the suggested run}
+
+\heading{Setup} Turn off Ricalcolo automatico under Notifiche. Check the 5 km suggestion.
+
+\interview{Oggi il giro proposto è troppo lungo. Vorresti correre circa 3 km, trovare più fontanelle lungo il percorso e privilegiare le strade con marciapiedi. Adatta il giro di oggi, attendi l'arrivo nella corsa simulata e fai in modo di poterla ritrovare tra le tue attività.}
+
+{\small \tickbox~Edits today's 5 km suggestion.    \tickbox~Requests 3 km, more fountains and sidewalks.\\
+\tickbox~Checks the updated route.    \tickbox~Starts, finishes and saves the activity.\par}
+
+Check the activity in history. The star saves a route only.
+
+\subsection{T3 \textbar\ Get back before work}
+
+\heading{Setup} Check Ricalcolo automatico is on. Baseline: 30 min, 85\% lighting, 2 fountains.
+
+\interview{Prima del lavoro hai al massimo 25 minuti per correre. È ancora buio e vorresti un percorso più illuminato e con più fontanelle rispetto al giro di oggi. Organizza la corsa e avviala. Segui le indicazioni e raccontami cosa succede. All'arrivo conserva la tua attività.}
+
+{\small \tickbox~Before starting: estimate at most 25 min, lighting above 85\%, at least 3 fountains.\\
+\tickbox~Starts the run.    \tickbox~Notices and explains the new route.    \tickbox~Finishes and saves.\par}
+
+Do not announce the automatic change after about 6 seconds. Record any time overrun after rerouting separately. No acceptance tap is needed.
+
+\subsection{After each task \textbar\ Single Ease Question}
+
+\interview{Nel complesso, quanto è stato facile o difficile completare questa attività? Scegli un numero da 1 (molto difficile) a 7 (molto facile).}
+
+\heading{Molto difficile}\hfill 1\hfill 2\hfill 3\hfill 4\hfill 5\hfill 6\hfill 7\hfill\heading{Molto facile}
+
+\clearpage
+\section{Participant evaluation sheet}
+\small
+
+Use a fresh copy for each participant. Circle one outcome per task.
+
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+\heading{Participant ID} & \heading{Date} & \heading{Age range} & \heading{Consent signed}\\
+\midrule
+P\rule{9mm}{.4pt} &  &  & Yes  /  No\rule[-5mm]{0pt}{5mm}\\
+\bottomrule
+\end{tabularx}
+
+Running frequency \rule{38mm}{.4pt}\hfill Running apps \rule{38mm}{.4pt}
+
+Photo permission\quad Yes  /  No\hfill Phone / browser / build \rule{34mm}{.4pt}
+
+\subsection{Task results}
+
+\begin{tabularx}{\linewidth}{@{}X l l l l l@{}}
+\toprule
+\heading{Task} & \heading{Outcome} & \heading{Time (s)} & \heading{Errors} & \heading{Help Y/N} & \heading{SEQ 1-7}\\
+\midrule
+T1  Privacy & S  /  P  /  F &  &  &  & \rule[-5mm]{0pt}{5mm}\\
+\midrule
+T2  Route & S  /  P  /  F &  &  &  & \rule[-5mm]{0pt}{5mm}\\
+\midrule
+T3  Run & S  /  P  /  F &  &  &  & \rule[-5mm]{0pt}{5mm}\\
+\bottomrule
+\end{tabularx}
+
+{\small S = all checks met unaided. P = some checks met or help needed to finish. F = abandoned or no checks met. Log technical failures separately and retry once. Exclude invalid attempts.\par}
+
+{\small Time from the end of the prompt to completion or stopping. For T2 and T3 pause timing from run start to arrival, observing throughout. Count actions requiring correction.\par}
+
+\subsection{Observation notes}
+
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\heading{Task} & \heading{Actions, hesitation or help} & \heading{What worked or exact words}\\
+\midrule
+T1 &  & \rule[-11mm]{0pt}{11mm}\\
+\midrule
+T2 &  & \rule[-11mm]{0pt}{11mm}\\
+\midrule
+T3 &  & \rule[-11mm]{0pt}{11mm}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Debrief \textbar\ Record short answers}
+
+\begin{tabularx}{\linewidth}{@{}p{84mm} X@{}}
+\toprule
+\heading{Question} & \heading{Answer}\\
+\midrule
+Quale attività è stata più difficile? Perché? & \rule[-7mm]{0pt}{7mm}\\
+\midrule
+Cosa ti ha sorpreso durante la prova? & \rule[-7mm]{0pt}{7mm}\\
+\midrule
+Quale cosa miglioreresti per prima? & \rule[-7mm]{0pt}{7mm}\\
+\midrule
+Useresti Geo-Run nella vita quotidiana? Perché? & \rule[-7mm]{0pt}{7mm}\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Results summary}
+
+Complete once after all sessions. Transfer the findings and approved photos to the final report.
+
+\subsection{Task performance}
+
+\begin{tabularx}{\linewidth}{@{}X l l l l l@{}}
+\toprule
+\heading{Task} & \heading{Success} & \heading{Partial / Fail} & \heading{Time (s)} & \heading{Errors} & \heading{SEQ}\\
+\midrule
+T1  Privacy & \rule{6mm}{.4pt} / \rule{6mm}{.4pt} &  &  &  & \rule[-7mm]{0pt}{7mm}\\
+\midrule
+T2  Route & \rule{6mm}{.4pt} / \rule{6mm}{.4pt} &  &  &  & \rule[-7mm]{0pt}{7mm}\\
+\midrule
+T3  Run & \rule{6mm}{.4pt} / \rule{6mm}{.4pt} &  &  &  & \rule[-7mm]{0pt}{7mm}\\
+\bottomrule
+\end{tabularx}
+
+Report independent successes over valid attempts. Enter separate counts for partial and failed attempts. Use median real time for independent successes, mean errors across valid attempts and median SEQ across responses. Use N/A for missing values.
+
+\subsection{What worked well?}
+
+\begin{tabularx}{\linewidth}{@{}p{25mm} X l@{}}
+\toprule
+\heading{Task} & \heading{Observed behaviour} & \heading{Participant IDs}\\
+\midrule
+ &  & \rule[-11mm]{0pt}{11mm}\\
+\midrule
+ &  & \rule[-11mm]{0pt}{11mm}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Problems and proposed changes}
+
+\begin{tabularx}{\linewidth}{@{}X l X@{}}
+\toprule
+\heading{Observed problem} & \heading{Participant IDs} & \heading{Proposed change}\\
+\midrule
+ &  & \rule[-12mm]{0pt}{12mm}\\
+\midrule
+ &  & \rule[-12mm]{0pt}{12mm}\\
+\midrule
+ &  & \rule[-12mm]{0pt}{12mm}\\
+\midrule
+ &  & \rule[-12mm]{0pt}{12mm}\\
+\bottomrule
+\end{tabularx}
+
+Start with problems that blocked completion. Count each participant once per issue. Link each recommendation to an observed action or a comment.
+
+\subsection{Notes for the final report}
+
+Record the setting, who guided and observed the sessions, any technical interruptions and relevant limits of the simulation. Include anonymised examples and caption authorised photos. Keep signed forms and raw notes out of the public report.
+
+\end{document}
