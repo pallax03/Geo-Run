@@ -4,6 +4,7 @@ import ScreenHeader from '../components/ScreenHeader'
 import { t } from '../i18n'
 import { useAppStore } from '../store/useAppStore'
 import { getFriendBadgeIds } from '../utils/badges'
+import { DEMO_PROFILES } from '../data/mockData'
 
 export default function FriendsView() {
   const [state, actions] = useAppStore()
@@ -21,10 +22,20 @@ export default function FriendsView() {
   const name = query.trim().replace(/\s+/g, ' ')
   const search = name.toLowerCase()
   const filtered = state.friends.filter(friend => friend.name.toLowerCase().includes(search))
-  const canAdd = name.length > 0 && !filtered.some(friend => friend.name.toLowerCase() === search)
+  const friendsById = new Set(state.friends.map(friend => friend.id))
+  const friendsByName = new Set(state.friends.map(friend => friend.name.toLowerCase()))
+  const blockedIds = new Set((state.blockedFriends ?? []).map(friend => friend.id))
+  const suggestions = DEMO_PROFILES.filter(profile =>
+    !friendsById.has(profile.id) &&
+    !friendsByName.has(profile.name.toLowerCase()) &&
+    !blockedIds.has(profile.id) &&
+    profile.name.toLowerCase().includes(search))
+  const canAdd = name.length > 0 &&
+    !filtered.some(friend => friend.name.toLowerCase() === search) &&
+    !DEMO_PROFILES.some(profile => profile.name.toLowerCase().includes(search))
 
-  function addFriend() {
-    actions.addFriend(name)
+  function addFriend(profile = name) {
+    actions.addFriend(profile)
     setQuery('')
   }
 
@@ -57,7 +68,7 @@ export default function FriendsView() {
           {t('friends.count', { n: filtered.length })}
         </p>
 
-        {!canAdd && filtered.length === 0 && (
+        {!canAdd && filtered.length === 0 && suggestions.length === 0 && (
           <p className="py-8 text-center text-sm text-base-content/55">{t('friends.empty')}</p>
         )}
         {filtered.length > 0 && (
@@ -93,6 +104,34 @@ export default function FriendsView() {
               )
             })}
           </ul>
+        )}
+
+        {suggestions.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="text-base font-bold">{t('friends.suggestedProfiles')}</h2>
+            <ul className="space-y-2.5">
+              {suggestions.map((profile) => (
+                <li key={profile.id} className="flex items-center gap-3 rounded-3xl border border-base-300/70 bg-base-100 p-3.5 shadow-sm">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-base-200 text-sm font-bold">
+                    {profile.initials}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-bold">{profile.name}</p>
+                    <p className="text-xs text-base-content/55">{t('friends.demoProfile')}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addFriend(profile)}
+                    className="btn btn-primary min-h-11 rounded-full px-3"
+                    aria-label={t('friends.add', { name: profile.name })}
+                  >
+                    <UserPlus size={16} aria-hidden="true" />
+                    <span>{t('friends.addShort')}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </div>

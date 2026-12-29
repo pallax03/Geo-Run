@@ -148,3 +148,12 @@ export const SEED_FRIENDS = [
     ],
   },
 ]
+
+export const DEMO_PROFILES = [
+  { id: 'demo-luca', name: 'Luca Conti', initials: 'L', badgeCount: 2, sharedActivities: [] },
+  { id: 'demo-elena', name: 'Elena Moretti', initials: 'E', badgeCount: 4, sharedActivities: [] },
+  { id: 'demo-matteo', name: 'Matteo Ricci', initials: 'M', badgeCount: 1, sharedActivities: [] },
+  { id: 'demo-chiara', name: 'Chiara Fontana', initials: 'C', badgeCount: 3, sharedActivities: [] },
+  { id: 'demo-davide', name: 'Davide Rinaldi', initials: 'D', badgeCount: 2, sharedActivities: [] },
+  { id: 'demo-giada', name: 'Giada Marchetti', initials: 'G', badgeCount: 3, sharedActivities: [] },
+]
