@@ -1,34 +1,61 @@
-name: Final HCI report
+name: HCI documents
 on:
   push:
     branches: [report]
+    paths: &documents
+      - 'report/**'
+      - 'A5/usability-test/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/report.yml'
+  pull_request:
+    branches: [report]
+    paths: *documents
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: geo-run-report
-  cancel-in-progress: false
-
 jobs:
   build:
-    if: github.repository == 'pallax03/Geo-Run' && github.ref == 'refs/heads/report'
+    if: github.repository == 'pallax03/Geo-Run' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/report')
     runs-on: ubuntu-latest
+    concurrency:
+      group: documents-build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: report
-      - run: make -C report build
+          sparse-checkout: |
+            report
+            A5/usability-test
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: documents
+          outputs: type=local,dest=build
+          cache-from: type=gha,scope=geo-documents
+          cache-to: type=gha,mode=max,scope=geo-documents
       - uses: actions/upload-artifact@v4
         with:
           name: final-report
-          path: report/build/Geo-Run-Final-Report.pdf
+          path: build/Geo-Run-Final-Report.pdf
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usability-test
+          path: build/Geo-Run-Usability-Testing.pdf
           if-no-files-found: error
           retention-days: 7
 
   publish:
+    if: github.event_name != 'pull_request' && github.repository == 'pallax03/Geo-Run' && github.ref == 'refs/heads/report'
+    concurrency:
+      group: documents-publish
+      cancel-in-progress: false
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -37,7 +64,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: final-report
-      - name: Update the public PDF
+      - uses: actions/download-artifact@v4
+        with:
+          name: usability-test
+      - name: Update the public PDFs
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -45,7 +75,9 @@ jobs:
           set -euo pipefail
           tag=report-latest
           pdf=Geo-Run-Final-Report.pdf
+          protocol=Geo-Run-Usability-Testing.pdf
           test -s "$pdf"
+          test -s "$protocol"
           if [[ "$(gh api "repos/$GH_REPO/commits/report" --jq .sha)" != "$GITHUB_SHA" ]]; then
             echo "A newer revision is available."
             exit 0
@@ -58,16 +90,16 @@ jobs:
           gh auth setup-git
           if ! git ls-remote --exit-code origin "refs/tags/$tag"; then
             tree=$(git mktree </dev/null)
-            root=$(git commit-tree "$tree" -m 'Public report downloads')
+            root=$(git commit-tree "$tree" -m 'docs(report): initialize public downloads')
             git push origin "$root:refs/tags/$tag"
           fi
           git fetch --depth=1 origin "refs/tags/$tag"
           test -z "$(git ls-tree FETCH_HEAD)"
-          notes="Built from $GITHUB_SHA on $(date -u +%F). Download the PDF attachment."
+          notes="Built from $GITHUB_SHA on $(date -u +%F). Download the final report and blank usability protocol."
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "$pdf" --clobber
+            gh release upload "$tag" "$pdf" "$protocol" --clobber
             gh release edit "$tag" --prerelease --notes "$notes"
           else
-            gh release create "$tag" "$pdf" --verify-tag --prerelease \
-              --title "Geo-Run Final Report" --notes "$notes"
+            gh release create "$tag" "$pdf" "$protocol" --verify-tag --prerelease \
+              --title "Geo-Run HCI Documents" --notes "$notes"
           fi
