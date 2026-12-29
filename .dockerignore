@@ -1,0 +1,9 @@
+**
+!report/main.tex
+!report/metadata.tex
+!report/preamble.tex
+!report/sections/*.tex
+!report/appendices/*.tex
+!report/assets/*/*.png
+!report/assets/*/*.jpg
+!A5/usability-test/main.tex
