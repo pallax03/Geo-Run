@@ -5,10 +5,10 @@ The \href{\appURL}{live application} runs in a mobile browser. The \href{\reposi
 \trio{high-fidelity}{home}{privacy}{edit}{The running application in dark mode. Today's recommendation, privacy settings and the route preview support three different decisions before a run.}
 
 \subsection{What friends see}
-In the storyboard, a badge prompts a one-off decision. In the application, the runner opens settings through the profile and chooses an audience. Separate switches control the map, performance data, endpoints and badges. The preview lets a runner inspect the result without sending anything. These controls persist across sessions. A dedicated post-run sharing notification and delivery to a real friend remain outside this implementation.
+In the storyboard, a badge prompts a one-off decision. In the application, the runner opens settings through the profile and chooses an audience. Separate switches control the route, performance data and badges. The preview lets a runner inspect the result without sending anything. These controls persist across sessions. A dedicated post-run sharing notification and delivery to a real friend remain outside this implementation.
 
 \subsection{Adapting the route}
-The suggested distance and estimated time are visible before opening the map. A runner who cannot spare that much time can select a shorter duration or open the editor. Distance, lighting, fountains and pavement preferences influence which stored route the prototype selects. The map and statistics change together so the runner can check the trade-off before starting.
+The suggested distance and estimated time are visible before opening the map. The runner can shorten the distance in half-kilometre steps. The app estimates six minutes per kilometre. It uses distance, lighting, fountains and sidewalk preferences to select a stored route or generate a variant. The map and statistics change together so the runner can check the trade-off before starting.
 \clearpage
 \subsection{Comparing the route preview}
 \begin{center}
@@ -23,14 +23,14 @@ The suggested distance and estimated time are visible before opening the map. A 
 \captionof{figure}{The same decision in the Figma preview and the working application shown in dark mode. Both keep the route visible above the start control.}
 \end{center}
 
-In both versions the map takes up most of the screen. The runner can see the shape of the loop before reading the details. In the application, the pencil opens the controls on top of that map. Changing the time budget updates the route without sending the runner back to the home screen.
+In both versions the map takes up most of the screen. The runner can see the shape of the loop before reading the details. In the application, the pencil opens the controls on top of that map. Regenerating the route updates the map without sending the runner back to the home screen.
 
-The lower panel grows to accommodate the sliders. This makes precise changes possible, but leaves less space to judge the path. Closing the editor restores the wider view before departure.
+The lower panel expands to show plus and minus buttons and a sidewalk switch. This makes precise changes possible, but leaves less space to judge the path. Closing the editor restores the wider view before departure.
 \clearpage
 \subsection{Reading a change of direction}
 \trio{high-fidelity}{custom}{run}{summary}{The expanded editor, live run and saved-distance preview. The final example shows an intentionally short demonstration run.}
 
-The editor occupies much of the screen when a runner can stop to make a decision. Once the session starts, the next direction takes priority. A collapsible panel keeps elapsed time, distance and pace within reach. If automatic rerouting is enabled, the prototype simulates an obstruction after about six seconds. It previews a detour during recalculation and switches paths automatically. A manual trigger lets the facilitator reproduce the interruption.
+The editor occupies much of the screen when a runner can stop to make a decision. Once the session starts, the next direction takes priority. A collapsible panel keeps elapsed time, distance and pace within reach. If automatic rerouting is enabled, the prototype simulates an obstruction after about six seconds. It previews a detour during recalculation and switches paths automatically. A manual trigger can reproduce the interruption. The new route takes effect without a confirmation tap.
 
 \subsection{Phone conventions}
 A web app manifest and service worker support installed testing. The layout follows the available viewport height and reserves space for the phone's safe areas. The three main navigation targets are at least 44 pixels high. Their animated selection respects reduced motion. A back gesture during training opens a confirmation dialog so a mistaken exit need not discard the run. Returning from the summary saves the activity.
