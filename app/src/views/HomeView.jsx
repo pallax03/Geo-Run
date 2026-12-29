@@ -1,5 +1,5 @@
 import RunActions from '../components/RunActions'
-import { Activity, ChevronRight, CircleUser } from 'lucide-react'
+import { Activity, ChevronRight, CircleUser, Sun } from 'lucide-react'
 import ScreenHeader from '../components/ScreenHeader'
 import RouteCard from '../components/ui/RouteCard'
 import { t } from '../i18n'
@@ -40,27 +40,35 @@ export default function HomeView() {
 
         {route ? <a
           href={`#/today/${route.id}`}
-          className="block rounded-3xl bg-primary p-5 text-primary-content shadow-xl transition-transform duration-200 active:scale-[0.98]"
+          className="relative isolate block overflow-hidden rounded-3xl bg-primary p-5 text-primary-content shadow-xl transition-transform duration-200 active:scale-[0.98]"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-base font-bold">{t('home.todayCard')}</span>
-            <span className="rounded-full bg-primary-content/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase">
-              {t('home.status')}
-            </span>
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-3xl font-extrabold tabular-nums">{formatKm(route.distanceKm)} {t('common.km')}</p>
-              <p className="text-xs opacity-65">{t('home.targetDist')}</p>
+          <Sun
+            aria-hidden="true"
+            size={148}
+            strokeWidth={1.5}
+            className="pointer-events-none absolute -right-5 -top-6 z-0 text-primary-content opacity-10"
+          />
+          <div className="relative z-10">
+            <div className="flex items-center justify-between">
+              <span className="text-base font-bold">{t('home.todayCard')}</span>
+              <span className="rounded-full bg-primary-content/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                {t('home.status')}
+              </span>
             </div>
-            <div>
-              <p className="text-3xl font-extrabold tabular-nums">{formatEstimate(route.estimatedSec)}</p>
-              <p className="text-xs opacity-65">{t('home.maxTime')}</p>
+            <div className="mt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-3xl font-extrabold tabular-nums">{formatKm(route.distanceKm)} {t('common.km')}</p>
+                <p className="text-xs opacity-65">{t('home.targetDist')}</p>
+              </div>
+              <div>
+                <p className="text-3xl font-extrabold tabular-nums">{formatEstimate(route.estimatedSec)}</p>
+                <p className="text-xs opacity-65">{t('home.maxTime')}</p>
+              </div>
             </div>
-          </div>
-          <div className="mt-4 flex items-center justify-between border-t border-primary-content/15 pt-3 text-sm font-semibold">
-            <span>{t('home.openToday')}</span>
-            <ChevronRight size={18} />
+            <div className="mt-4 flex items-center justify-between border-t border-primary-content/15 pt-3 text-sm font-semibold">
+              <span>{t('home.openToday')}</span>
+              <ChevronRight size={18} />
+            </div>
           </div>
         </a> : <RunActions />}
 
