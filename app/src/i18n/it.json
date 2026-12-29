@@ -178,6 +178,8 @@
     "newActivity": "Nuove attività",
     "add": "Aggiungi {name}",
     "badgesVisible": "{n} badge visibili",
+    "badgeVisibleOne": "1 badge visibile",
+    "badgesCountShort": "{n} badge",
     "shared": "Attività condivise",
     "remove": "Rimuovi dagli amici",
     "removeConfirm": "Rimuovere {name} dagli amici?",
@@ -189,6 +191,8 @@
     "title": "Profilo",
     "friendsCount": "{n} amici",
     "badges": "Badge",
+    "badgesCount": "{n} di {total} sbloccati",
+    "viewAllBadges": "Vedi tutti",
     "history": "Attività recenti",
     "settings": "Impostazioni",
     "empty": "Nessuna corsa salvata",
@@ -201,6 +205,14 @@
     "hydrated": "Idratazione",
     "five-k": "5K",
     "explorer": "Esploratore"
+  },
+  "badgeHints": {
+    "streak-3": "Almeno 3 corse",
+    "safe-detour": "Completa una deviazione",
+    "well-lit": "Percorso ≥85% luce",
+    "hydrated": "Almeno 2 fontanelle",
+    "five-k": "Corsa da ≥5 km",
+    "explorer": "4 percorsi diversi"
   },
   "settings": {
     "header": "Impostazioni",
