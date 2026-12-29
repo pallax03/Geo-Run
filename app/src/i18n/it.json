@@ -185,7 +185,39 @@
     "removeConfirm": "Rimuovere {name} dagli amici?",
     "empty": "Nessun amico trovato",
     "noShared": "Nessuna attività condivisa",
-    "notFound": "Amico non trovato"
+    "notFound": "Amico non trovato",
+    "notFound": "Amico non trovato",
+    "mutedBadge": "Attività silenziate",
+    "actionsLabel": "Opzioni per {name}",
+    "menu": {
+      "mute": "Silenzia attività",
+      "unmute": "Riattiva attività",
+      "mutedToast": "Attività di {name} silenziate nella Home",
+      "unmutedToast": "Attività di {name} riattivate nella Home",
+      "share": "Condividi profilo",
+      "shareTitle": "Profilo di {name} su GeoRun",
+      "shareText": "Guarda il profilo di {name} su GeoRun.",
+      "sharedToast": "Profilo condiviso",
+      "copiedToast": "Link del profilo copiato",
+      "shareError": "Impossibile copiare il link del profilo",
+      "block": "Blocca",
+      "blockTitle": "Bloccare {name}?",
+      "blockHint": "Verrà rimosso dagli amici e le sue attività non appariranno più nella Home.",
+      "blockAction": "Blocca utente",
+      "report": "Segnala",
+      "reportTitle": "Segnala {name}",
+      "reportHint": "Seleziona il motivo della segnalazione:",
+      "reportReasons": {
+        "inappropriate": "Contenuto inappropriato",
+        "spam": "Spam o profilo falso",
+        "harassment": "Comportamento scorretto",
+        "other": "Altro"
+      },
+      "reportNotePlaceholder": "Aggiungi un dettaglio (opzionale)...",
+      "reportSubmit": "Invia segnalazione",
+      "reportSent": "Segnalazione inviata. Grazie per il contributo.",
+      "cancel": "Annulla"
+    }
   },
   "profile": {
     "title": "Profilo",

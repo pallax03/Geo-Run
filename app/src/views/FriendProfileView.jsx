@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { Award, Dice5, MoreVertical, UserMinus } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Award, Dice5, MoreVertical, UserMinus, VolumeX } from 'lucide-react'
 import ScreenHeader from '../components/ScreenHeader'
 import RouteCard from '../components/ui/RouteCard'
 import BadgeMedal from '../components/BadgeMedal'
 import BadgesModal from '../components/BadgesModal'
+import { BlockFriendModal, FriendSettingsMenu, ReportFriendModal } from '../components/FriendSettingsMenu'
 import { BADGES } from '../data/mockData'
 import { t } from '../i18n'
 import { goBack } from '../router'
@@ -13,6 +14,17 @@ import { getFriendBadgeIds } from '../utils/badges'
 export default function FriendProfileView({ friendId }) {
   const [state, actions] = useAppStore()
   const [badgesOpen, setBadgesOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [blockOpen, setBlockOpen] = useState(false)
+  const [reportOpen, setReportOpen] = useState(false)
+  const [toast, setToast] = useState(null)
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(null), 3000)
+    return () => window.clearTimeout(timer)
+  }, [toast])
+
   const friend = state.friends.find((f) => f.id === friendId)
 
   if (!friend) {
@@ -29,6 +41,63 @@ export default function FriendProfileView({ friendId }) {
   const earnedBadges = BADGES.filter((b) => earnedIds.includes(b.id))
   const badgeLabel = t(earnedIds.length === 1 ? 'friends.badgeVisibleOne' : 'friends.badgesVisible', { n: earnedIds.length })
 
+  const showToast = (text, tone = 'neutral') => setToast({ text, tone })
+
+  const handleToggleMute = () => {
+    const nextMuted = !friend.muted
+    actions.toggleMuteFriend(friend.id)
+    showToast(t(nextMuted ? 'friends.menu.mutedToast' : 'friends.menu.unmutedToast', { name: friend.name }))
+  }
+
+  const handleShare = async () => {
+    const url = window.location.href
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: t('friends.menu.shareTitle', { name: friend.name }),
+          text: t('friends.menu.shareText', { name: friend.name }),
+          url,
+        })
+        showToast(t('friends.menu.sharedToast'))
+        return
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') return
+    }
+
+    try {
+      await navigator.clipboard.writeText(url)
+      showToast(t('friends.menu.copiedToast'))
+    } catch {
+      try {
+        const input = document.createElement('textarea')
+        input.value = url
+        input.setAttribute('readonly', '')
+        input.style.position = 'fixed'
+        input.style.opacity = '0'
+        document.body.appendChild(input)
+        input.select()
+        const ok = document.execCommand('copy')
+        document.body.removeChild(input)
+        if (!ok) throw new Error('copy failed')
+        showToast(t('friends.menu.copiedToast'))
+      } catch {
+        showToast(t('friends.menu.shareError'), 'error')
+      }
+    }
+  }
+
+  const handleBlock = () => {
+    setBlockOpen(false)
+    actions.blockFriend(friend.id)
+    goBack('/friends')
+  }
+
+  const handleReport = () => {
+    setReportOpen(false)
+    showToast(t('friends.menu.reportSent'))
+  }
+
   const remove = () => {
     if (!window.confirm(t('friends.removeConfirm', { name: friend.name }))) return
     actions.removeFriend(friend.id)
@@ -41,7 +110,14 @@ export default function FriendProfileView({ friendId }) {
         title={friend.name}
         backTo="/friends"
         right={
-          <button className="btn btn-ghost btn-circle size-11" aria-label={friend.name}>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="btn btn-ghost btn-circle size-11"
+            aria-label={t('friends.actionsLabel', { name: friend.name })}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+          >
             <MoreVertical size={20} />
           </button>
         }
@@ -53,16 +129,24 @@ export default function FriendProfileView({ friendId }) {
             {friend.initials}
           </span>
           <h2 className="text-xl font-extrabold">{friend.name}</h2>
-          {showBadges && (
-            <button
-              type="button"
-              onClick={() => setBadgesOpen(true)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-base-300/70 bg-base-100 px-3.5 py-1 text-xs font-semibold shadow-sm transition-transform active:scale-95"
-            >
-              <Award size={14} className="text-accent" aria-hidden="true" />
-              <span>{badgeLabel}</span>
-            </button>
-          )}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {showBadges && (
+              <button
+                type="button"
+                onClick={() => setBadgesOpen(true)}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-base-300/70 bg-base-100 px-3.5 py-1 text-xs font-semibold shadow-sm transition-transform active:scale-95"
+              >
+                <Award size={14} className="text-accent" aria-hidden="true" />
+                <span>{badgeLabel}</span>
+              </button>
+            )}
+            {friend.muted && (
+              <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-base-200 px-3 py-1 text-xs font-semibold text-base-content/70">
+                <VolumeX size={14} aria-hidden="true" />
+                <span>{t('friends.mutedBadge')}</span>
+              </span>
+            )}
+          </div>
         </div>
 
         {showBadges && earnedBadges.length > 0 && (
@@ -93,8 +177,10 @@ export default function FriendProfileView({ friendId }) {
         <section className="space-y-2.5">
           <h3 className="text-base font-bold">{t('friends.shared')}</h3>
           {!friend.sharedActivities.length || friend.demoPrivacy ? (
-            <button className="btn btn-block min-h-11 rounded-xl bg-base-200 text-sm text-base-content/75 shadow-none"
-              onClick={() => actions.generateFriendActivities(friend.id)}>
+            <button
+              className="btn btn-block min-h-11 rounded-xl bg-base-200 text-sm text-base-content/75 shadow-none"
+              onClick={() => actions.generateFriendActivities(friend.id)}
+            >
               <Dice5 size={16} /> {t('friends.demoGenerate')}
             </button>
           ) : null}
@@ -114,12 +200,52 @@ export default function FriendProfileView({ friendId }) {
         </button>
       </div>
 
+      {menuOpen && (
+        <FriendSettingsMenu
+          muted={Boolean(friend.muted)}
+          onToggleMute={handleToggleMute}
+          onShare={handleShare}
+          onBlock={() => setBlockOpen(true)}
+          onReport={() => setReportOpen(true)}
+          onClose={() => setMenuOpen(false)}
+        />
+      )}
+
+      {blockOpen && (
+        <BlockFriendModal
+          friendName={friend.name}
+          onConfirm={handleBlock}
+          onClose={() => setBlockOpen(false)}
+        />
+      )}
+
+      {reportOpen && (
+        <ReportFriendModal
+          friendName={friend.name}
+          onSubmit={handleReport}
+          onClose={() => setReportOpen(false)}
+        />
+      )}
+
       {showBadges && badgesOpen && (
         <BadgesModal
           earnedIds={earnedIds}
           subtitle={badgeLabel}
           onClose={() => setBadgesOpen(false)}
         />
+      )}
+
+      {toast && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto max-w-[430px] px-5">
+          <div
+            role="status"
+            aria-live="polite"
+            className={`rounded-2xl px-4 py-3 text-center text-xs font-bold shadow-lg ${toast.tone === 'error' ? 'bg-error text-error-content' : 'bg-neutral text-neutral-content'
+              }`}
+          >
+            {toast.text}
+          </div>
+        </div>
       )}
     </div>
   )

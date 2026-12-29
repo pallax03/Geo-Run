@@ -10,9 +10,11 @@ import { getRoute } from '../utils/routes'
 export default function HomeView() {
   const [state] = useAppStore()
   const route = getRoute(state.routeId, state.tracks)
-  const friendLatest = state.friends.flatMap((f) =>
-    f.sharedActivities.slice(0, 1).map((a) => ({ ...a, friend: f, title: f.name })),
-  )
+  const friendLatest = state.friends
+    .filter((f) => !f.muted)
+    .flatMap((f) =>
+      f.sharedActivities.slice(0, 1).map((a) => ({ ...a, friend: f, title: f.name })),
+    )
   const recent = [
     ...friendLatest.slice(0, 2),
     ...state.runs.slice(0, 2).map((r) => ({ ...r, title: t('common.you'), initials: 'T' })),

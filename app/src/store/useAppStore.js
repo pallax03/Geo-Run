@@ -35,6 +35,7 @@ const createInitialState = (demo = false) => ({
   lastRun: null,
   runs: demo ? [...SEED_RUNS] : [],
   friends: demo ? [...SEED_FRIENDS] : [],
+  blockedFriends: [],
   earnedBadges: demo ? [...SEED_EARNED_BADGES] : [],
   privacy: { ...DEFAULT_SETTINGS.privacy },
   notifications: { ...DEFAULT_SETTINGS.notifications },
@@ -207,6 +208,24 @@ export const actions = {
   },
 
   removeFriend: (id) => setState((s) => ({ friends: s.friends.filter((f) => f.id !== id) })),
+
+  toggleMuteFriend: (id) =>
+    setState((s) => ({
+      friends: s.friends.map((f) => (f.id === id ? { ...f, muted: !f.muted } : f)),
+    })),
+
+  blockFriend: (id) =>
+    setState((s) => {
+      const target = s.friends.find((f) => f.id === id)
+      if (!target) return {}
+      const blocked = s.blockedFriends ?? []
+      return {
+        friends: s.friends.filter((f) => f.id !== id),
+        blockedFriends: blocked.some((b) => b.id === id)
+          ? blocked
+          : [{ id: target.id, name: target.name, initials: target.initials }, ...blocked],
+      }
+    }),
 
   updatePrivacy: (patch) => setState((s) => ({ privacy: { ...s.privacy, ...patch } })),
 
