@@ -12,6 +12,7 @@ import FriendsView from './views/FriendsView'
 import FriendProfileView from './views/FriendProfileView'
 import ProfileView from './views/ProfileView'
 import SettingsView from './views/SettingsView'
+import LaunchView from './views/LaunchView'
 
 const MAIN_TABS = ['/', '/runs', '/friends']
 
@@ -23,6 +24,7 @@ function resolve(path) {
   if (path.startsWith('/run/')) return <ActiveRunView key={path} routeId={decodeURIComponent(path.slice(5))} />
   if (path.startsWith('/friend/')) return <FriendProfileView key={path} friendId={decodeURIComponent(path.slice(8))} />
   switch (path) {
+    case '/welcome': return <LaunchView />
     case '/preferences/start': return <PreferencesView key="start" startAfterSave />
     case '/preferences': return <SettingsView dailyOpen />
     case '/activities': return <ProfileView historyOnly />

@@ -5,6 +5,7 @@
     "setup": "Configura il tuo profilo",
     "edit": "Preferenze giornaliere",
     "name": "Nome",
+    "goal": "Obiettivo corsa",
     "lighting": "Preferisco percorsi illuminati",
     "fountains": "Preferisco percorsi con fontanelle",
     "sidewalkOnly": "Solo marciapiedi",
@@ -25,7 +26,11 @@
   },
   "app": {
     "name": "GeoRun",
-    "subtitle": "La tua prossima corsa, a partire dal tempo che hai."
+    "subtitle": "La tua prossima corsa, a partire dal tempo che hai.",
+    "tagline": "La camminata in mezzo al verde"
+  },
+  "launch": {
+    "start": "Inizia"
   },
   "nav": {
     "home": "Home",
@@ -175,6 +180,9 @@
     "header": "Amici",
     "search": "Cerca o aggiungi un amico",
     "count": "Amici trovati: {n}",
+    "suggestedProfiles": "Profili demo da aggiungere",
+    "demoProfile": "Profilo demo",
+    "addShort": "Aggiungi",
     "newActivity": "Nuove attività",
     "add": "Aggiungi {name}",
     "badgesVisible": "{n} badge visibili",

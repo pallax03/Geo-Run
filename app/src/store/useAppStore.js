@@ -192,11 +192,17 @@ export const actions = {
 
   discardLastRun: () => setState({ lastRun: null }),
 
-  addFriend(name) {
-    const trimmed = name.trim()
-    if (!trimmed) return
-    const id = `f-${Date.now()}`
-    const friend = { id, name: trimmed, initials: trimmed[0].toUpperCase(), badgeCount: 0, isNew: false, sharedActivities: [] }
+  addFriend(profileOrName) {
+    const profile = typeof profileOrName === 'string' ? null : profileOrName
+    const name = (profile?.name ?? profileOrName).trim()
+    if (!name) return
+    const normalizedName = name.toLowerCase()
+    if (state.friends.some(friend =>
+      friend.id === profile?.id || friend.name.toLowerCase() === normalizedName)) return
+    if (profile && state.blockedFriends.some(friend => friend.id === profile.id)) return
+    const friend = profile
+      ? { ...profile, name }
+      : { id: `f-${Date.now()}`, name, initials: name[0].toUpperCase(), badgeCount: 0, sharedActivities: [] }
     setState({ friends: [friend, ...state.friends] })
   },
 

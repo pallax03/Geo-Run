@@ -20,7 +20,7 @@ export default function SettingsView({ dailyOpen }) {
   function reset(demo) {
     if (!window.confirm(t(demo ? 'flow.demo' : 'flow.clear') + '? ' + t('flow.confirm'))) return
     actions.resetDemoData(demo)
-    navigate('/', { replace: true })
+    navigate(demo ? '/' : '/welcome', { replace: true })
   }
 
   return (
