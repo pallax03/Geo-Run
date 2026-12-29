@@ -136,13 +136,60 @@ link: \href{\userneeds}{User-needs}.
 
 
 \clearpage
-\subsection{Three underlying needs and the alternatives}
-\textbf{Explore with confidence.} A different route can break a routine, yet novelty loses its appeal if a runner cannot tell whether there is a continuous pavement. The vote favoured manual planning, assisted customisation, a two-dimensional preview and reporting incorrect street data. Alternatives included fully automatic generation and a slider for how much of a route should be new. We set aside star ratings, spoken directions, watch alerts comparing street features and a weekly route planner.
+\subsection{Deep User Needs}
 
-\textbf{Adapt to changes in time and surroundings.} A work commitment can shorten a run before it begins. An obstruction can shorten it after departure. Daily recommendations and calendar-aware weather alerts received strong support. We also considered automatic pollution avoidance and reports from early runners. The final concept focuses on the decision a runner can act on immediately, choosing a route that fits today's time budget and following a detour on the move.
+\begin{itemize}
+    \item \textbf{Safe and engaging exploration of new movement contexts:} Users need to break
+    free from their daily routine and satisfy their curiosity to explore, while feeling completely
+    calm, comfortable, and safe by following well-lit paths away from dark or isolated areas.
 
-\textbf{Recognise progress without social pressure.} Personal history, medals and configurable metrics received support. We considered rewards for reporting faults and sharing maps without physical performance data. We dropped competitive rankings. A friend can benefit from knowing where to find water without needing to see the runner's pace.
+    \item \textbf{Proactive adaptation to weather, environment, and schedule changes:} Users need
+    to stay active outdoors despite unpredictable external factors—such as bad weather, heavy
+    traffic, or busy work schedules—by easily adjusting their plans without feeling frustrated
+    or giving up on their workout.
+
+    \item \textbf{Independent personal growth and pressure-free satisfaction:} Users need to track
+    and celebrate their progress and well-being in a personal, self-directed way. They want full
+    control over what they share on social media, avoiding any external pressure, comparison, or
+    anxiety.
+\end{itemize}
+
+
+
+\subsection{Solutions}
+
+Starting from the three deep user needs we identified, the team held a brainstorming session to
+explore different design solutions. We organized our ideas on Miro into four main areas: maps 
+and environmental parameters, smart planning, light gamification, and crowdsourcing. For each
+need, we proposed between 4 and 10 alternatives, which we then filtered through a voting session
+to separate the most promising ideas from the weaker ones to be discarded.
+
 
 \plate{needfinding/board8.png}{.31}{Candidate solutions grouped by route features, planning, community reporting and light gamification.}
 
-The voting record distinguishes preferred, tentative and discarded ideas. We combined route planning, adaptation and private progress tracking into a phone application for intermediate and experienced urban runners.
+Overall, to address the first need, we focused on allowing users to create and customize routes
+in advance (also with Human-AI support) by displaying fixed parameters such as dark areas,
+sidewalk continuity, and drinking fountains. On the other hand, we discarded ideas considered
+too invasive or redundant, such as continuous voice prompts in headphones or star ratings for
+routes.
+
+For the second need, we focused on smart planning, specifically generating a daily routine based
+on weather, air quality, traffic, and user preferences.
+
+For the third need, the team agreed on a personal progress history featuring meaningful,
+well-being-oriented badges. Any form of competitive gamification based on direct comparison
+with other users was discarded. Finally, we agreed to let users experience the social aspect
+differently, depending on their individual needs.
+
+
+From the integration of the highest-voted ideas, we defined our final solution:
+
+\begin{quote}
+\itshape
+Development of an application for intermediate and expert runners featuring:
+\begin{itemize}
+    \item Route creation and customization based on environmental conditions (Health \& Wellbeing) and personal schedules, with real-time adjustments in case of unexpected obstacles (Human-AI);
+    \item Detailed tracking of workout statistics, including progress and improvement metrics (Human-AI);
+    \item The ability to earn badges for achieved goals, with the option to share them with friends (Gamification).
+\end{itemize}
+\end{quote}
