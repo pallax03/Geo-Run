@@ -221,6 +221,7 @@
   },
   "profile": {
     "title": "Profilo",
+    "friendCountOne": "1 amico",
     "friendsCount": "{n} amici",
     "badges": "Badge",
     "badgesCount": "{n} di {total} sbloccati",

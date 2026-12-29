@@ -35,7 +35,7 @@ export default function ProfileView({ historyOnly = false }) {
             </span>
             <h2 className="text-xl font-extrabold">{state.profile.name}</h2>
             <span className="rounded-full bg-base-100 px-3 py-1 text-xs font-semibold shadow-sm">
-              {t('profile.friendsCount', { n: state.friends.length })}
+              {t(state.friends.length === 1 ? 'profile.friendCountOne' : 'profile.friendsCount', { n: state.friends.length })}
             </span>
           </div>
 
