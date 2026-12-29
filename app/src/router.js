@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { actions } from './store/useAppStore'
 
 // Keep hash URLs for static hosting. Only follow history entries owned by GeoRun.
-const pathFromUrl = () => window.location.hash.slice(1) || '/'
+const pathFromUrl = () => window.location.hash.slice(1) || '/welcome'
 const listeners = new Set()
 const positions = new Map()
 const entry = (path, depth) => ({ path, depth, key: Math.random().toString(36).slice(2) })
@@ -17,7 +17,7 @@ function initialPage() {
   const parents = path === '/settings/preview' || path === '/settings' ? ['/profile']
     : path.startsWith('/friend/') ? ['/friends']
     : path === '/run/free' ? ['/runs'] : []
-  const paths = path === '/' ? ['/'] : ['/', ...parents, path]
+  const paths = path === '/' || path === '/welcome' ? [path] : ['/', ...parents, path]
   let page
   paths.forEach((url, depth) => {
     page = entry(url, depth)

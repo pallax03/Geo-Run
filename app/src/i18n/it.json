@@ -25,7 +25,11 @@
   },
   "app": {
     "name": "GeoRun",
-    "subtitle": "La tua prossima corsa, a partire dal tempo che hai."
+    "subtitle": "La tua prossima corsa, a partire dal tempo che hai.",
+    "tagline": "La camminata in mezzo al verde"
+  },
+  "launch": {
+    "start": "Inizia"
   },
   "nav": {
     "home": "Home",
