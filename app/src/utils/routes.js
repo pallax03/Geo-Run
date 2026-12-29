@@ -104,3 +104,38 @@ export function generateRoute(prefs) {
   return candidates.filter(item => item.gap <= limit).sort((a, b) =>
     Number(a.sidewalkMiss) - Number(b.sidewalkMiss) || a.misses - b.misses || a.gap - b.gap)[0].route
 }
+
+export const MAX_FILTER_DISTANCE_KM = 30
+
+export const DEFAULT_ROUTE_FILTERS = {
+  scope: 'all', // 'all' | 'mine' | 'friends'
+  fountains: false,
+  noTraffic: false,
+  lit: false,
+  nature: false,
+  minKm: 0,
+  maxKm: MAX_FILTER_DISTANCE_KM,
+}
+
+export function countActiveFilters(filters) {
+  return Number(filters.scope !== 'all') +
+    Number(filters.fountains) +
+    Number(filters.noTraffic) +
+    Number(filters.lit) +
+    Number(filters.nature) +
+    Number(filters.minKm > 0 || filters.maxKm < MAX_FILTER_DISTANCE_KM)
+}
+
+export function filterRoutes(routes, filters) {
+  return routes.filter((route) => {
+    if (!route) return false
+    if (filters.scope === 'mine' && route.savedBy) return false
+    if (filters.scope === 'friends' && !route.savedBy) return false
+    if (filters.fountains && (route.fountains?.length ?? 0) === 0) return false
+    if (filters.noTraffic && route.trafficPct > 5) return false
+    if (filters.lit && route.lightingPct < 85) return false
+    if (filters.nature && route.air !== 'excellent') return false
+    if (route.distanceKm < filters.minKm || route.distanceKm > filters.maxKm) return false
+    return true
+  })
+}

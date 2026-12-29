@@ -63,6 +63,29 @@
       "saved": "Preferiti",
       "lit": "Ben illuminati"
     },
+    "filterSheet": {
+      "open": "Apri filtri percorsi",
+      "title": "Filtri",
+      "reset": "Reimposta",
+      "scope": "Visualizza",
+      "scopes": {
+        "all": "Tutti",
+        "mine": "I miei",
+        "friends": "Amici"
+      },
+      "health": "Salute",
+      "healthOptions": {
+        "fountains": "Fontanelle",
+        "noTraffic": "No traffico",
+        "lit": "Illuminazione",
+        "nature": "Natura"
+      },
+      "minDistance": "Distanza min",
+      "maxDistance": "Distanza max",
+      "showOne": "Mostra 1 percorso",
+      "showMany": "Mostra {n} percorsi",
+      "removeChip": "Rimuovi filtro {label}"
+    },
     "savedBy": "Salvato da {name}",
     "empty": "Nessun percorso con questo filtro"
   },
