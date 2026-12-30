@@ -1,15 +1,35 @@
 \section{Medium to high-fidelity prototype}
-\subsection{Choosing the phone}
-The phone gives the route and its surroundings enough space to show where a detour departs from the original path. It also lets a runner inspect several preferences before leaving home without requiring a second device. We carried the complex task into an \href{\figmaURL}{interactive Figma prototype}.
+\subsection{Tool and prototype used}
+
+For the medium-fidelity prototype, we decided to build upon the smartphone paper prototype, as it is best suited
+for handling detailed map-based route setup and displaying environmental parameters. The screens were created in
+Figma and designed entirely in grayscale, allowing us to focus on information architecture, text readability, and
+button clarity before introducing color.
+
+The screens fully cover the complex task. At the beginning, the user handles the pre-run planning phase: they can
+quickly set their maximum available time (for example, choosing between a 30 or 40-minute loop, an option designed
+to keep the medium-fidelity prototype flow as simple as possible), view the map with drinking fountains, and check
+safety and well-being metrics (85\% Lit, 2 Fountains, Good Air Quality, 3\% Traffic) before starting or previewing
+the workout.
 
 \trio{medium-fidelity}{01-Home}{02-Route}{03-Running}{The daily suggestion leads to a route preview and a prominent next instruction. The map becomes the main reference once the session starts.}
 
 \clearpage
+Once the run begins, the prototype addresses the second major challenge of the complex task: encountering an
+obstacle. The system reacts by updating the route on the map and clearly communicating the impact of the detour
+(``New route active: +200 m and +1 min''), while keeping turn-by-turn directions and essential running metrics
+(elapsed time, distance, average pace, and remaining minutes) clearly visible without interrupting the workout.
+During the recalculation, the banner stays in the exact same position. This visual continuity gives the runner a
+sense of familiarity, helping them recognize every element even though the screen has changed. Once the update
+is complete and the new path is visible, the banner switches back to navigation directions while the bottom box
+explains the added distance.
+
 \trio{medium-fidelity}{04-Recalculating}{05-RouteUpdated}{06-End}{The recalculation banner signals a temporary state. A revised line and direction explain the outcome before the final activity summary.}
 
-The six frames concentrate on the interruption. Keeping the map visible through recalculation gives the runner a reference point while the instruction changes.
+A runner may need to know where to turn immediately, while the reason for the detour can wait until they slow
+down. The phone offers room for both levels of detail.
 
-\subsection{How the interruption works}
-In the third frame, the runner can rely on a stable direction banner and three measurements at the bottom. During recalculation, the banner occupies the same place. That continuity gives the runner a familiar place to check why the line has changed. Once a new path is available, the banner returns to a direction and the lower panel explains the added distance.
+The interactive prototype is publicly available at the following link: \href{\figmaURL}{interactive Figma prototype}.
 
-A runner may need to know where to turn immediately, while the reason for the detour can wait until they slow down. The phone offers room for both levels of detail. The fixed frames leave open how long the transition takes and how it affects the session timer. The coded version makes those states observable.
+
+
