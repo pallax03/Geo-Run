@@ -22,8 +22,58 @@ summaries and analytics.
 
 \plate{low-fidelity/phone2.jpg}{.50}{First four screens, with the accompanying written execution flow.}
 
-\textbf{Phone flow.} From the daily activity, the runner can inspect a planned route or choose a free run. During training, the map changes when the path changes. The profile leads to privacy settings, including control over whether friends see achievements. This division gives the post-run decision its own space away from the live map.
+\plate{low-fidelity/phone6.jpg}{.50}{Last five screens, with the accompanying written execution flow.}
 
-\plate{low-fidelity/watch4.jpg}{.23}{The watch frame brings a single decision to the foreground. Adjacent cards represent neighbouring states.}
+The user flow starts from the home screen, which displays today's recommended run and recent activities. Tapping on either
+option opens the route details, where the user can save the route or customize it using different parameters: distance,
+lighting percentage, number of drinking fountains, and traffic percentage. We prioritized automatic route regeneration because
+editing a path manually is often time-consuming and ineffective. In fact, the app adjusts many factors, such as sidewalks,
+unpaved roads, safe areas, overall air pollution, and weather conditions along with their potential impact. However,
+users who do not want to follow a preset route can simply start a free run and hit the road.
 
-\textbf{Watch flow.} Today's workout leads to start, progress, a changed direction and the end of the session. A glance at the wrist is a good fit for a short prompt. Reviewing several constraints or comparing two paths is harder within that frame. Appendix~\ref{paper} reproduces both sets of paper studies.
+During the run, users can monitor their performance and completed path in real time, while the smartphone stays alert to
+detect any unexpected obstacles along the way. Once the workout is over, users can check their statistics and a
+Human-AI analysis that explains the improvements noticed over recent sessions and suggests how to progress further. All
+workout data can be set to public or private, depending on the user's preferences.
+
+The social aspect is minimal yet present: users can add friends, view their routes, save them, customize them, or run them
+directly. We avoided any kind of competitive comparison to prevent unnecessary stress. Similarly, the gamification badges
+focus on personal well-being rather than pure competition, and they can also be kept private.
+
+Finally, the settings menu allows users to update their privacy options, preferred running times, and route type preferences
+at any time, which in turn influence today's recommended run.
+
+\plate{low-fidelity/phone3.jpg}{.23}{Some cut-out we worked at.}
+
+\plate{low-fidelity/phone6.jpg}{.23}{Some cut-out we worked at.}
+
+\paragraph{Connection to the storyboards.}
+The prototype is connected to both the simple and complex tasks, as it allows users to manage their privacy settings (such as hiding gamification milestones from friends) and displays the route in real time during the workout, updating the path in case of obstacles. Additionally, it connects to the moderate task by showing the scheduled workout in detail and letting users choose an alternative option (such as a free run) if unexpected changes come up.
+
+\subsection{Smartwatch flow}
+
+\plate{low-fidelity/watch1.jpg}{.35}{Low-fidelity prototype smartwatch, full view.}
+\plate{low-fidelity/watch2.jpg}{.40}{Smartwatch full view, with the accompanying written execution flow.}
+
+
+
+The smartwatch interface was designed to be much simpler and more intuitive, avoiding
+features that would be difficult to use on such a small screen. We removed social
+features like friends, profile setup, and badges, as well as saved routes, since they
+would have made the user flow overly complex. This design choice is grounded in a key
+insight from our interviews: users may run with only their smartphone, but never with
+the smartwatch alone. The smartwatch acts as a companion to the phone, allowing runners
+to check their stats during a workout without having to take out and unlock their device.
+In this sense, it serves as a practical shortcut with a clear, focused purpose.
+
+To keep the experience as effortless as possible, the smartwatch vibrates whenever the route
+changes or is suddenly regenerated. This allows the user to take a quick glance at their wrist
+and immediately focus back on the road and their surroundings.
+
+\plate{low-fidelity/watch4.jpg}{.23}{Cut-out pause and stop.}
+\plate{low-fidelity/watch5.jpg}{.23}{Cut-out actual user's parameters.}
+
+\paragraph{Connection to the storyboards.}
+The prototype is connected to both the moderate and complex tasks, as it displays today's scheduled workout and shows the route in real time during the session, updating the path if an obstacle appears.
+
+
