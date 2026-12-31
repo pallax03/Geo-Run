@@ -26,7 +26,7 @@ submit on Virtuale at least seven days before the exam.
 
 On the temporary fork, open pull requests against `report` for review. Changes to the document inputs or workflow build both PDFs as separate seven-day artifacts. Only pushes to `report` and manual runs on that branch update the [public prerelease](https://github.com/pallax03/Geo-Run/releases/tag/report-latest). A failed build leaves the previous PDFs available. The release tag points to an empty tree. Its notes identify the actual build commit.
 
-Review the PDFs before pushing, including title-page contact details, links, photos and quotes. Keep participant records and signed forms out of the sources and uploads. The usability document is a public blank template.
+Review the PDFs before pushing, including title-page contact details, links, photos and quotes. The published protocol includes participant sheets. Only include anonymised answers and observations. Keep signed forms and identifying information out of Git and uploads.
 
 ## Moving the report
 

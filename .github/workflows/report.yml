@@ -95,7 +95,7 @@ jobs:
           fi
           git fetch --depth=1 origin "refs/tags/$tag"
           test -z "$(git ls-tree FETCH_HEAD)"
-          notes="Built from $GITHUB_SHA on $(date -u +%F). Download the final report and blank usability protocol."
+          notes="Built from $GITHUB_SHA on $(date -u +%F). Download the final report and usability protocol with participant sheets."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$pdf" "$protocol" --clobber
             gh release edit "$tag" --prerelease --notes "$notes"

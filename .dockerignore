@@ -7,3 +7,6 @@
 !report/assets/*/*.png
 !report/assets/*/*.jpg
 !A5/usability-test/main.tex
+!A5/usability-test/scheda.tex
+!A5/usability-test/sezioni/*.tex
+!A5/usability-test/partecipanti/[0-9]*.tex
