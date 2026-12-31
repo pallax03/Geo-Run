@@ -1,6 +1,62 @@
 \section{High-fidelity prototype}\label{high}
-\subsection{From a sequence to a working application}
-The \href{\appURL}{live application} runs in a mobile browser. The \href{\repository}{group repository contains the full prototype source}. Vite builds the React application for static hosting. React components let the preview and live session share a map while displaying different controls. Leaflet overlays route geometry and water stops on CARTO tiles based on OpenStreetMap. Tailwind CSS and DaisyUI provide consistent controls across light and dark themes. Lucide icons mark actions such as editing and saving.
+
+\subsection{Tools, Framework, and Libraries}
+
+We built the GeoRun high-fidelity prototype as a mobile-first web
+application inside the \texttt{app/} folder of the repository. We chose
+web technologies instead of a native mobile app because they let everyone
+in the group run and test the prototype quickly on any computer or
+smartphone, and they make it easy to publish a live version online via
+GitHub Actions (\texttt{.github/workflows/deploy.yml}).
+
+The main tools and libraries used are:
+\begin{itemize}
+  \item \textbf{React:} Used to build the interface from small, reusable
+  components (such as \texttt{ScreenHeader}, \texttt{RouteCard},
+  \texttt{BottomSheet}, \texttt{BadgeMedal}, and \texttt{RouteFilterSheet}). This kept the code organized and consistent across screens.
+  \item \textbf{Vite:} Used as the development server and build tool.
+  It provides fast live reloads during development (\texttt{npm run dev})
+  and bundles the app cleanly for deployment (\texttt{npm run build}).
+  \item \textbf{Tailwind CSS and DaisyUI:} Used for styling, spacing,
+  responsive layout, and ready-made UI elements (buttons, cards, toggles,
+  and range sliders). They helped us define a consistent light and dark
+  theme directly in \texttt{src/index.css}.
+  \item \textbf{Leaflet:} Used to display interactive maps on the route
+  detail and active run screens, as well as small map previews inside
+  route cards.
+  \item \textbf{Lucide (\texttt{lucide-react}):} Used for icons throughout
+  the app so every control has a clean, uniform visual style
+  (navigation arrows, lighting, fountains, traffic, badges, and menu
+  actions).
+  \item \textbf{Progressive Web App (PWA) setup:} We included
+  \texttt{manifest.json}, app icons, and a service worker
+  (\texttt{sw.js}) so the prototype can be installed on a phone home screen
+  and feel closer to a real mobile app.
+  \item \textbf{Git, GitHub, and VS Code:} Used for version control, issue
+  tracking, pull requests, and collaborative development, together with
+  basic automated tests inside \texttt{app/tests/} for routes, activities,
+  free runs, and demo friends.
+\end{itemize}
+
+
+\subsection{Git Repository}
+
+The full source code of the high-fidelity prototype
+(inside the \texttt{app/} directory), along with the earlier project
+assignments and documentation, is available at:
+
+\begin{center}
+  \url{https://github.com/sofialottii/Geo-Run}
+\end{center}
+
+The \href{\appURL}{live application} runs in a mobile browser.
+
+
+
+
+
+
+
 
 \trio{high-fidelity}{home}{privacy}{edit}{The running application in dark mode. Today's recommendation, privacy settings and the route preview support three different decisions before a run.}
 
