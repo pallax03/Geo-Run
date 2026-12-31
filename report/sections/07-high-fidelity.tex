@@ -191,7 +191,7 @@ option to save the route.
 \end{figure}
 
 
-
+\clearpage
 \textbf{Runs:} this screen displays all the options available to the user for
 starting a new ride. The user can begin an open-ended ride, choose the route for
 the day, or select one of their saved routes (including those they have ridden
@@ -220,23 +220,173 @@ previously or routes discovered through friends).
 \end{figure}
 
 
-  \textbf{Profile and Badges Modal (\texttt{ProfileView}, \texttt{BadgesModal}):} Presents the user's info, friend count, recent runs, and medal-style badges. Tapping the badge section opens the full grid of earned and locked badges.
-  \textbf{Friends, Friend Profile, and Options Menu (\texttt{FriendsView}, \texttt{FriendProfileView}, \texttt{FriendSettingsMenu}):} Lets users search and add friends, see shared runs and visible badge counts, inspect a friend's badges (when shared), and open the three-dots menu to mute, share, block, or report.
-  \textbf{Settings and Privacy (\texttt{SettingsView}):} Lets users control who can see their activities (\textit{Solo io}, \textit{Amici}, \textit{Pubblico}), toggle visibility for route map, performance stats, and badges with a live preview card, switch to dark mode, toggle notifications, and reset demo data.
+\textbf{Profile and Badges Modal:} Presents the user's info, friend count, recent
+runs, and medal-style badges. Tapping the badge section opens the full grid of
+earned and locked badges. You can access the settings via the button in the top
+right corner.
+
+\textbf{Settings and Privacy:} Users can adjust their preferences in various ways:
+regarding appearance, they can choose between a light or dark theme. As for
+application functionality, users can customize their daily suggested route
+preferences—for instance, by specifying an approximate distance or opting to run
+exclusively on well-lit streets, sidewalks, or routes with public drinking
+fountains. Privacy settings can also be fine-tuned, allowing users to decide
+precisely what remains visible and what stays hidden, with the option to view a
+quick preview of the final result. Finally, notifications can also be modified.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/profileFirst.png}
+    \par\smallskip
+    \small (a) Profile screen.
+  \end{minipage}
+  \hspace{1.2em}
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/profileSecond.png}
+    \par\smallskip
+    \small (b) Badges modal open.
+  \end{minipage}
+  \caption{User profile screen and badges overview modal showing earned and locked medals.}
+  \label{fig:profile-badges}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{assets/high-fidelity/settingsFirst.png}
+    \par\smallskip
+    \small (a) Initial settings screen.
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{assets/high-fidelity/settingsSecond.png}
+    \par\smallskip
+    \small (b) Privacy and sharing set to \textit{Solo io}.
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{assets/high-fidelity/settingsThird.png}
+    \par\smallskip
+    \small (c) Daily preferences panel open.
+  \end{minipage}
+  \caption{Settings screen showing the default layout, privacy set to \textit{Solo io}, and the daily preferences panel.}
+  \label{fig:settings-flow}
+\end{figure}
+
+
+\clearpage
+\textbf{Social side (friends):} users can view their list of friends and add new
+ones by searching for them or by clicking directly on the suggested profiles.
+
+Tapping on a profile opens up the details for that person. Depending on the
+friend's privacy settings, you can see which badges they have earned and which
+routes they have completed. Those same routes can be saved or modified, and then
+followed yourself.
+
+Finally, it is possible to:
+\begin{itemize}
+    \item mute activity (their activity will no longer be shown in your home feed)
+    \item share the profile
+    \item block the profile (this naturally also entails removal from your friends list)
+    \item report the profile
+\end{itemize}
+
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/friendsFirst.png}
+    \par\smallskip
+    \small (a) No friends added yet, showing suggested friends.
+  \end{minipage}
+  \hspace{1.2em}
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/friendsSecond.png}
+    \par\smallskip
+    \small (b) Friends list with 5 friends.
+  \end{minipage}
+  \caption{Friends screen before and after adding friends.}
+  \label{fig:friends-list}
+\end{figure}
+
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{assets/high-fidelity/detailFriendsFirst.png}
+    \par\smallskip
+    \small (a) Friend profile detail.
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{assets/high-fidelity/detailFriendsSecond.png}
+    \par\smallskip
+    \small (b) Options menu open.
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{assets/high-fidelity/detailFriendsThird.png}
+    \par\smallskip
+    \small (c) Block confirmation dialog.
+  \end{minipage}
+  \caption{Friend profile detail, options pop-up menu, and the dialog shown after selecting \textit{Blocca}.}
+  \label{fig:friend-detail-flow}
+\end{figure}
 
 
 
+\subsection{Device Standards and Visual Design}
 
+Because the prototype targets smartphones, we applied standard mobile usability
+constraints even when viewed in a desktop browser:
 
-
-\subsection{Phone conventions}
-A web app manifest and service worker support installed testing. The layout follows
+\begin{itemize}
+  \item \textbf{Mobile viewport and safe areas:} the layout follows
 the available viewport height and reserves space for the phone's safe areas. The
-three main navigation targets are at least 44 pixels high. Their animated
-selection respects reduced motion. A back gesture during training opens a
-confirmation dialog so a mistaken exit need not discard the run. Returning from
-the summary saves the activity.
+three main navigation targets are at least 44 pixels high
+  \item \textbf{Thumb-friendly navigation and touch targets:} primary actions are
+  grouped in a floating bottom pill navigation bar
+  (\textit{Home}, \textit{Corse}, \textit{Amici}), and extra bottom padding
+  prevents lists from hiding behind it.
+  \item \textbf{Accessibility and clarity:} interactive controls include ARIA
+  labels and states. Modals and overlays can
+  be closed with the \texttt{Escape} key, environmental icon chips include
+  screen-reader text (\texttt{sr-only}), status notifications use
+  \texttt{aria-live="polite"}, numbers use \texttt{tabular-nums} so metrics stay
+  aligned, and transitions respect reduced-motion preferences.
+\end{itemize}
 
+
+
+For the \textbf{visual design}, we avoided aggressive sports-app colors and chose
+a calm, environment-focused palette defined as two DaisyUI themes
+(\texttt{georun-light} and \texttt{georun-dark}):
+\begin{itemize}
+  \item \textbf{Light theme:} Soft off-white green background (\texttt{\#f1f6ef}), white cards (\texttt{\#ffffff}), dark forest-green text (\texttt{\#183629}) for clear contrast, bright lime-green primary accent (\texttt{\#b9ef68}) for main actions and active states, and a deeper green (\texttt{\#2f8053}) for highlights and badge ribbons.
+  \item \textbf{Dark theme:} Deep green-charcoal surfaces (\texttt{\#101d17} and \texttt{\#172820}) with light text (\texttt{\#e9f2e7}) while keeping the same lime primary accent (\texttt{\#b9ef68}) for night-time visibility and brand consistency.
+  \item \textbf{Shapes and hierarchy:} Rounded cards (\texttt{rounded-3xl}), pill-shaped buttons and tabs, centered headers, and subtle blur effects (\texttt{backdrop-blur-md}) on floating headers and bottom sheets keep the interface friendly, readable, and easy to scan while moving.
+\end{itemize}
 
 
 
