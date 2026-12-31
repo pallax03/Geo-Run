@@ -33,7 +33,7 @@ COPY report/ ./
 RUN --network=none compile Geo-Run-Final-Report.pdf
 
 FROM latex AS usability-build
-COPY A5/usability-test/main.tex ./
+COPY A5/usability-test/ ./
 RUN --network=none compile Geo-Run-Usability-Testing.pdf
 
 FROM scratch AS report

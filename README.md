@@ -25,7 +25,7 @@ Run this command from the repository root with Docker Desktop or Docker with Bui
 docker build --target documents --output type=local,dest=build .
 ```
 
-The ignored `build/` folder contains [the final report](build/Geo-Run-Final-Report.pdf) and [the blank smartphone protocol](build/Geo-Run-Usability-Testing.pdf). Use target `report` or `usability` for one PDF. See [report instructions](report/README.md) for publication and [test instructions](A5/usability-test/README.md) for the pilot.
+The ignored `build/` folder contains [the final report](build/Geo-Run-Final-Report.pdf) and [the smartphone test protocol and participant sheets](build/Geo-Run-Usability-Testing.pdf). Use target `report` or `usability` for one PDF. See [report instructions](report/README.md) for publication and [test instructions](A5/usability-test/README.md) for the pilot.
 
 ## Run locally
 
