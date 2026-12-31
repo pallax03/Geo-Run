@@ -51,7 +51,41 @@ assignments and documentation, is available at:
 
 The \href{\appURL}{live application} runs in a mobile browser.
 
+\subsection{Design Choices and Changes from the Medium-Fidelity Prototype}
 
+Moving from the medium-fidelity prototype to the high-fidelity version
+allowed us to turn static layouts into a working, interactive app and
+refine several parts to better match our original paper sketches (A2) and
+user needs:
+
+\begin{itemize}
+    \item Interactive maps, themes, and persistence: unlike static mockups,
+  routes are rendered on real interactive maps with Leaflet, users can
+  switch between light and dark themes, and changes (saved routes,
+  completed runs, preferences, privacy settings, and friends) persist
+  locally in the browser through \texttt{localStorage}.
+  \item Full route filtering via bottom sheet: in an earlier draft of
+  the \textit{New Run} screen, saved routes only had two quick pills
+  (\textit{Tutti} and \textit{Ben illuminati}). We replaced them with a
+  filter icon button that opens a \texttt{BottomSheet} overlay
+  (\texttt{RouteFilterSheet}). Users can filter by owner (\textit{Tutti},
+  \textit{I miei}, \textit{Amici}), health/comfort criteria
+  (\textit{Fontanelle}, \textit{No traffico}, \textit{Illuminazione},
+  \textit{Natura}), and min/max distance sliders (0--30\,km). Active
+  filters are shown as a counter and removable chips below the title.
+  \item Initial screen: to provide a sense of satisfaction, when users
+  open the application, they are greeted by an initial screen featuring
+  the logo we designed, along with an invitation to access the app's
+  features. We decided to include this element, which involved revising
+  both our medium-fidelity and low-fidelity prototypes.
+  \item Consistency in the minimal creation of a profile before performing
+  social actions: unlike the medium-fidelity prototype, it is not
+  possible to add friends or navigate "online" without first setting up
+  one's profile (which requires a \textit{Nome} and a \textit{Obiettivo corsa}).
+  \item Medal-style badges and overview modal: Badges were initially
+  displayed as simple text pills. We redesigned them as circular medals
+  with ribbons (\texttt{BadgeMedal}).
+\end{itemize}
 
 
 
