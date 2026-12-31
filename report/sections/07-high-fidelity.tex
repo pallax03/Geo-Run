@@ -88,42 +88,157 @@ user needs:
 \end{itemize}
 
 
+\subsection{Screens of the prototype}
+
+In this subsection we summarize the most significant screens of the
+prototype and explain how they cover our initial user tasks. Each
+explanation includes at least one summary image of the screen shown,
+using the dark theme. At the bottom of the section, you can view the
+same screens using the light theme.
+
+\textbf{Home:} shows today's scheduled run card (distance and estimated
+time), quick access to the profile, and recent activities from both the
+user and friends. Friend activities respect privacy settings and are
+hidden automatically when a friend is muted.
+If the user has not yet entered their preferences in their profile (name and
+running goals), the generated activity for the day is replaced by the option to
+create a custom route.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.38\linewidth]{assets/high-fidelity/homeWithConfig.png}
+  \hspace{1.2em}
+  \includegraphics[width=0.38\linewidth]{assets/high-fidelity/homeWithoutConfig.png}
+  \caption{Home screen with (left) and without (right) initial configuration.}
+  \label{fig:home-comparison}
+\end{figure}
 
 
+\textbf{Route Detail and Edit Parameters:} displays the interactive map and
+environmental stats (lighting percentage, drinking fountains, traffic, and air
+quality). Users can edit distance, lighting, fountains, and the sidewalk-only
+option, then regenerate the route before starting.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.82\linewidth]{assets/high-fidelity/detailFirst.png}
+    \par\smallskip
+    \small (a) Initial route detail.
+  \end{minipage}
+  \hspace{1.2em}
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.82\linewidth]{assets/high-fidelity/detailSecond.png}
+    \par\smallskip
+    \small (b) Route modification in progress.
+  \end{minipage}
+
+  \medskip
+
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.82\linewidth]{assets/high-fidelity/detailThird.png}
+    \par\smallskip
+    \small (c) Regenerated route.
+  \end{minipage}
+  \caption{Route customization flow across the detail screen.}
+  \label{fig:route-detail-flow}
+\end{figure}
 
 
-\trio{high-fidelity}{home}{privacy}{edit}{The running application in dark mode. Today's recommendation, privacy settings and the route preview support three different decisions before a run.}
-
-\subsection{What friends see}
-In the storyboard, a badge prompts a one-off decision. In the application, the runner opens settings through the profile and chooses an audience. Separate switches control the route, performance data and badges. The preview lets a runner inspect the result without sending anything. These controls persist across sessions. A dedicated post-run sharing notification and delivery to a real friend remain outside this implementation.
-
-\subsection{Adapting the route}
-The suggested distance and estimated time are visible before opening the map. The runner can shorten the distance in half-kilometre steps. The app estimates six minutes per kilometre. It uses distance, lighting, fountains and sidewalk preferences to select a stored route or generate a variant. The map and statistics change together so the runner can check the trade-off before starting.
 \clearpage
-\subsection{Comparing the route preview}
-\begin{center}
-\begin{minipage}{.36\linewidth}\centering
-\heading{Figma}\par\smallskip
-\includegraphics[height=.43\textheight]{assets/medium-fidelity/02-Route.png}
-\end{minipage}\hspace{8mm}%
-\begin{minipage}{.36\linewidth}\centering
-\heading{Web application}\par\smallskip
-\includegraphics[height=.43\textheight]{assets/high-fidelity/edit.png}
-\end{minipage}
-\captionof{figure}{The same decision in the Figma preview and the working application shown in dark mode. Both keep the route visible above the start control.}
-\end{center}
+\textbf{Active Run and Rerouting:} shows live navigation guidance, elapsed metrics,
+and a collapsible control drawer to pause, resume, finish, or simulate a street
+change that recalculates the route.
+  
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/activeRunFirst.png}
+    \par\smallskip
+    \small (a) Active run in progress.
+  \end{minipage}
+  \hspace{1.2em}
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/activeRunSecond.png}
+    \par\smallskip
+    \small (b) New active route after recalculation.
+  \end{minipage}
+  \caption{Active run screen before and after dynamic route recalculation.}
+  \label{fig:active-run-flow}
+\end{figure}
 
-In both versions the map takes up most of the screen. The runner can see the shape of the loop before reading the details. In the application, the pencil opens the controls on top of that map. Regenerating the route updates the map without sending the runner back to the home screen.
 
-The lower panel expands to show plus and minus buttons and a sidewalk switch. This makes precise changes possible, but leaves less space to judge the path. Closing the editor restores the wider view before departure.
 \clearpage
-\subsection{Reading a change of direction}
-\trio{high-fidelity}{custom}{run}{summary}{The expanded editor, live run and saved-distance preview. The final example shows an intentionally short demonstration run.}
+\textbf{Run Summary:} closes the run with duration, distance, pace, detour delta
+(if recalculated), a short feedback message comparing pace to recent runs, and an
+option to save the route.
 
-The editor occupies much of the screen when a runner can stop to make a decision. Once the session starts, the next direction takes priority. A collapsible panel keeps elapsed time, distance and pace within reach. If automatic rerouting is enabled, the prototype simulates an obstruction after about six seconds. It previews a detour during recalculation and switches paths automatically. A manual trigger can reproduce the interruption. The new route takes effect without a confirmation tap.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.40\linewidth]{assets/high-fidelity/summary.png}
+  \caption{Run summary screen showing workout stats, progress feedback, and the option to save the route.}
+  \label{fig:run-summary}
+\end{figure}
+
+
+
+\textbf{Runs:} this screen displays all the options available to the user for
+starting a new ride. The user can begin an open-ended ride, choose the route for
+the day, or select one of their saved routes (including those they have ridden
+previously or routes discovered through friends).
+
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/runsFirst.png}
+    \par\smallskip
+    \small (a) New Run screen.
+  \end{minipage}
+  \hspace{1.2em}
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=0.92\linewidth]{assets/high-fidelity/runsSecond.png}
+    \par\smallskip
+    \small (b) Filter sheet for saved routes.
+  \end{minipage}
+  \caption{New Run screen and filter bottom sheet for saved routes.}
+  \label{fig:runs-filters}
+\end{figure}
+
+
+  \textbf{Profile and Badges Modal (\texttt{ProfileView}, \texttt{BadgesModal}):} Presents the user's info, friend count, recent runs, and medal-style badges. Tapping the badge section opens the full grid of earned and locked badges.
+  \textbf{Friends, Friend Profile, and Options Menu (\texttt{FriendsView}, \texttt{FriendProfileView}, \texttt{FriendSettingsMenu}):} Lets users search and add friends, see shared runs and visible badge counts, inspect a friend's badges (when shared), and open the three-dots menu to mute, share, block, or report.
+  \textbf{Settings and Privacy (\texttt{SettingsView}):} Lets users control who can see their activities (\textit{Solo io}, \textit{Amici}, \textit{Pubblico}), toggle visibility for route map, performance stats, and badges with a live preview card, switch to dark mode, toggle notifications, and reset demo data.
+
+
+
+
+
 
 \subsection{Phone conventions}
-A web app manifest and service worker support installed testing. The layout follows the available viewport height and reserves space for the phone's safe areas. The three main navigation targets are at least 44 pixels high. Their animated selection respects reduced motion. A back gesture during training opens a confirmation dialog so a mistaken exit need not discard the run. Returning from the summary saves the activity.
+A web app manifest and service worker support installed testing. The layout follows
+the available viewport height and reserves space for the phone's safe areas. The
+three main navigation targets are at least 44 pixels high. Their animated
+selection respects reduced motion. A back gesture during training opens a
+confirmation dialog so a mistaken exit need not discard the run. Returning from
+the summary saves the activity.
+
+
+
 
 \subsection{What the simulation can establish}
 The route catalogue, environmental values, friends and initial activities come from stored examples. The simulation advances twenty seconds per real second. It computes the runner's position along a line and generates heart rate for the summary. The detour is a geometric demonstration. It cannot verify current street conditions or guarantee a safe route.
