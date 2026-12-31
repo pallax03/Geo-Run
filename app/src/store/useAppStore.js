@@ -9,7 +9,7 @@ import {
   SEED_RUNS,
   SEED_SAVED_ROUTE_IDS,
 } from '../data/mockData'
-import { suggestedFriend } from '../utils/demoFriends'
+import { randomFriend, suggestedFriend } from '../utils/demoFriends'
 import { t } from '../i18n'
 import { recordActivity } from '../utils/activities'
 import { dailyRouteId, generateRoute, getRoute, pickRoute } from '../utils/routes'
@@ -204,7 +204,7 @@ export const actions = {
     if (profile && state.blockedFriends.some(friend => friend.id === profile.id)) return
     const friend = profile
       ? suggestedFriend(profile.id, t('friends.privateTitle'))
-      : { id: `f-${Date.now()}`, name, initials: name[0].toUpperCase(), badgeCount: 0, sharedActivities: [] }
+      : randomFriend(name, t('friends.privateTitle'))
     if (!friend) return
     setState({ friends: [friend, ...state.friends] })
   },

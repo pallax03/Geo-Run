@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { suggestedFriend } from '../src/utils/demoFriends.js'
+import { randomFriend, suggestedFriend } from '../src/utils/demoFriends.js'
 import { normalizePrivacy, sharedActivity } from '../src/utils/privacy.js'
 
 import { DEMO_PROFILES } from '../src/data/mockData.js'
@@ -49,4 +49,24 @@ test('legacy cropped maps stay hidden for both owner previews and friends', () =
 test('only me overrides active switches', () => {
   const privacy = { visibility: 'onlyMe', showMap: true, showPerf: true, showBadges: true }
   assert.equal(sharedActivity({ id: 'a' }, privacy, 'Private'), null)
+})
+
+test('manual friends get recent runs with one privacy policy and stable saved data', t => {
+  const random = t.mock.method(Math, 'random')
+  for (const visible of [true, false]) {
+    random.mock.mockImplementation(() => visible ? 0 : 0.99)
+    const friend = randomFriend('Rita', 'Private')
+    const { sharedActivities, demoPrivacy } = JSON.parse(JSON.stringify(friend))
+    assert.equal(demoPrivacy.showBadges, visible)
+    assert.equal(new Set(sharedActivities.map(run => run.id)).size, 3)
+    let previous = Date.now()
+    for (const run of sharedActivities) {
+      assert.ok(Date.parse(run.date) < previous)
+      previous = Date.parse(run.date)
+      assert.ok(previous > Date.now() - 22 * 86400000)
+      assert.equal(Boolean(run.path), visible)
+      assert.equal(Boolean(run.durationSec), visible)
+      assert.deepEqual(sharedActivity(run, normalizePrivacy(demoPrivacy), 'Private'), run)
+    }
+  }
 })

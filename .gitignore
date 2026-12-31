@@ -6,7 +6,4 @@ dist/
 .env.local
 
 # Local PDF output left behind when switching branches
-/report/build/
-
-# PDFs exported by the root Dockerfile
-/build/
+build/
