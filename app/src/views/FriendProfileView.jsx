@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Award, Dice5, MoreVertical, UserMinus, VolumeX } from 'lucide-react'
+import { Award, MoreVertical, UserMinus, VolumeX } from 'lucide-react'
 import ScreenHeader from '../components/ScreenHeader'
 import RouteCard from '../components/ui/RouteCard'
 import BadgeMedal from '../components/BadgeMedal'
@@ -176,14 +176,6 @@ export default function FriendProfileView({ friendId }) {
 
         <section className="space-y-2.5">
           <h3 className="text-base font-bold">{t('friends.shared')}</h3>
-          {!friend.sharedActivities.length || friend.demoPrivacy ? (
-            <button
-              className="btn btn-block min-h-11 rounded-xl bg-base-200 text-sm text-base-content/75 shadow-none"
-              onClick={() => actions.generateFriendActivities(friend.id)}
-            >
-              <Dice5 size={16} /> {t('friends.demoGenerate')}
-            </button>
-          ) : null}
           {friend.sharedActivities.length === 0 ? (
             <p className="py-4 text-center text-sm text-base-content/55">{t('friends.noShared')}</p>
           ) : (
