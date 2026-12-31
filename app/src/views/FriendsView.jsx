@@ -57,7 +57,7 @@ export default function FriendsView() {
         </label>
 
         {canAdd && (
-          <button type="button" onClick={addFriend}
+          <button type="button" onClick={() => addFriend()}
             className="btn btn-primary min-h-12 w-full rounded-full">
             <UserPlus size={18} className="shrink-0" />
             <span className="truncate">{t('friends.add', { name })}</span>
@@ -117,7 +117,6 @@ export default function FriendsView() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{profile.name}</p>
-                    <p className="text-xs text-base-content/55">{t('friends.demoProfile')}</p>
                   </div>
                   <button
                     type="button"

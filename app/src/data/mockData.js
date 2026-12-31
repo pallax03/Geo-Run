@@ -150,10 +150,34 @@ export const SEED_FRIENDS = [
 ]
 
 export const DEMO_PROFILES = [
-  { id: 'demo-luca', name: 'Luca Conti', initials: 'L', badgeCount: 2, sharedActivities: [] },
-  { id: 'demo-elena', name: 'Elena Moretti', initials: 'E', badgeCount: 4, sharedActivities: [] },
-  { id: 'demo-matteo', name: 'Matteo Ricci', initials: 'M', badgeCount: 1, sharedActivities: [] },
-  { id: 'demo-chiara', name: 'Chiara Fontana', initials: 'C', badgeCount: 3, sharedActivities: [] },
-  { id: 'demo-davide', name: 'Davide Rinaldi', initials: 'D', badgeCount: 2, sharedActivities: [] },
-  { id: 'demo-giada', name: 'Giada Marchetti', initials: 'G', badgeCount: 3, sharedActivities: [] },
+  {
+    id: 'demo-luca', name: 'Luca Conti', initials: 'L', badgeCount: 2,
+    demoPrivacy: { visibility: 'friends', showMap: true, showPerf: false, showBadges: true },
+    routes: ['centro', 'savio', 'grande'],
+  },
+  {
+    id: 'demo-elena', name: 'Elena Moretti', initials: 'E', badgeCount: 4,
+    demoPrivacy: { visibility: 'friends', showMap: true, showPerf: true, showBadges: true },
+    routes: ['savio', 'giardini', 'centro'],
+  },
+  {
+    id: 'demo-matteo', name: 'Matteo Ricci', initials: 'M', badgeCount: 1,
+    demoPrivacy: { visibility: 'friends', showMap: true, showPerf: true, showBadges: false },
+    routes: ['grande', 'ippodromo', 'centro'],
+  },
+  {
+    id: 'demo-chiara', name: 'Chiara Fontana', initials: 'C', badgeCount: 3,
+    demoPrivacy: { visibility: 'friends', showMap: true, showPerf: false, showBadges: false },
+    routes: ['giardini', 'centro', 'savio'],
+  },
+  {
+    id: 'demo-davide', name: 'Davide Rinaldi', initials: 'D', badgeCount: 2,
+    demoPrivacy: { visibility: 'friends', showMap: false, showPerf: true, showBadges: true },
+    routes: ['ippodromo', 'grande', 'giardini'],
+  },
+  {
+    id: 'demo-giada', name: 'Giada Marchetti', initials: 'G', badgeCount: 3,
+    demoPrivacy: { visibility: 'friends', showMap: false, showPerf: true, showBadges: false },
+    routes: ['centro', 'giardini', 'ippodromo'],
+  },
 ]
