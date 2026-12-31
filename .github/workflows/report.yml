@@ -32,12 +32,29 @@ jobs:
             A5/usability-test
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
+        id: documents
         with:
           context: .
           target: documents
           outputs: type=local,dest=build
           cache-from: type=gha,scope=geo-documents
           cache-to: type=gha,mode=max,scope=geo-documents
+      - name: Show LaTeX errors for both documents
+        if: failure() && steps.documents.outcome == 'failure'
+        run: |
+          docker buildx build --target logs --output type=local,dest=build/logs .
+          for file in build/logs/*.errors; do
+            if test -s "$file"; then
+              echo "::error::$(basename "$file" .errors) failed"
+              cat "$file"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.documents.outcome == 'failure'
+        with:
+          name: latex-logs
+          path: build/logs/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: final-report

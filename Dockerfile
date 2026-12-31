@@ -19,28 +19,56 @@ COPY report/metadata.tex report/preamble.tex ./
 COPY --chmod=755 <<'SCRIPT' /usr/local/bin/compile
 #!/bin/sh
 set -eu
-mkdir /tmp/tex /out
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/tex main.tex
-if grep -E 'undefined references|Reference .* undefined|Overfull .hbox|Overfull .vbox|Missing character' /tmp/tex/main.log; then
-    exit 1
+mkdir /tmp/tex /out /logs
+log="/logs/$1.latexmk.log"
+# Keep failed runs exportable. Only a validated PDF reaches /out.
+if ! max_print_line=240 latexmk -pdf -file-line-error -interaction=nonstopmode -halt-on-error \
+    -outdir=/tmp/tex main.tex >"$log" 2>&1; then
+    if test -f /tmp/tex/main.log; then cp /tmp/tex/main.log "/logs/$1.log"; fi
+    grep -m1 -A2 -E '^.*:[0-9]+: |^! ' "$log" >"/logs/$1.errors" || tail -n 8 "$log" >"/logs/$1.errors"
+    exit 0
+fi
+cp /tmp/tex/main.log "/logs/$1.log"
+if grep -A2 -E 'undefined references|Reference .* undefined|Overfull .hbox|Overfull .vbox|Missing character' "/logs/$1.log" >"/logs/$1.errors"; then
+    exit 0
 fi
 pdfinfo /tmp/tex/main.pdf
-cp /tmp/tex/main.pdf "/out/$1"
+cp /tmp/tex/main.pdf "/out/$1.pdf"
+SCRIPT
+
+COPY --chmod=755 <<'SCRIPT' /usr/local/bin/check-pdf
+#!/bin/sh
+set -eu
+if ! test -s "/out/$1.pdf"; then
+    echo "$1 failed. Run docker build --target logs --output type=local,dest=build/logs ."
+    cat "/logs/$1.errors"
+    exit 1
+fi
 SCRIPT
 
 FROM latex AS report-build
 COPY report/ ./
-RUN --network=none compile Geo-Run-Final-Report.pdf
+RUN --network=none compile Geo-Run-Final-Report
 
 FROM latex AS usability-build
 COPY A5/usability-test/ ./
-RUN --network=none compile Geo-Run-Usability-Testing.pdf
+RUN --network=none compile Geo-Run-Usability-Testing
+
+FROM scratch AS logs
+COPY --from=report-build /logs/ /
+COPY --from=usability-build /logs/ /
+
+FROM report-build AS report-check
+RUN --network=none check-pdf Geo-Run-Final-Report
+
+FROM usability-build AS usability-check
+RUN --network=none check-pdf Geo-Run-Usability-Testing
 
 FROM scratch AS report
-COPY --from=report-build /out/ /
+COPY --from=report-check /out/ /
 
 FROM scratch AS usability
-COPY --from=usability-build /out/ /
+COPY --from=usability-check /out/ /
 
 FROM scratch AS documents
 COPY --from=report / /

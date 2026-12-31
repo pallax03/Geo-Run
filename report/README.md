@@ -8,6 +8,17 @@ docker build --target report --output type=local,dest=build .
 
 Use target `documents` to also build the [smartphone protocol](../A5/usability-test/README.md). The root Dockerfile supplies LaTeX, fonts and PDF checks.
 
+If a build fails, export diagnostics for both documents from the repository root.
+
+```sh
+docker build --target logs --output type=local,dest=build/logs .
+cat build/logs/*.errors
+```
+
+Each document has a short `.errors` summary, the full `.latexmk.log` output and a `.log` file when TeX produced one. Paths in errors are relative to `report/` or `A5/usability-test/`. The `logs` target only exports diagnostics. Run the original PDF build again to verify a fix.
+
+On failure, GitHub Actions prints both error summaries in "Show LaTeX errors for both documents" and keeps the `latex-logs` artifact for seven days.
+
 Edit metadata.tex and the English section files. Add recruitment and consent
 details in section 2, the actual study protocol, methods, results and changes
 in section 7 and team reflections in section 8. Before submission check the
