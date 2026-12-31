@@ -1,27 +1,37 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { withDemoActivities } from '../src/utils/demoFriends.js'
+import { suggestedFriend } from '../src/utils/demoFriends.js'
 import { normalizePrivacy, sharedActivity } from '../src/utils/privacy.js'
 
-test('demo friends cover all privacy combinations and keep their settings', () => {
-  const friends = []
-  for (let i = 0; i < 8; i++) {
-    const friend = withDemoActivities({ id: String(i), sharedActivities: [] }, friends, 'Private')
-    const { showMap, showPerf } = friend.demoPrivacy
+import { DEMO_PROFILES } from '../src/data/mockData.js'
+import { getRoute, pickRoute } from '../src/utils/routes.js'
+
+test('suggested friends have stable activities and distinct privacy settings', () => {
+  const policies = new Set()
+  for (const { id } of DEMO_PROFILES) {
+    const friend = suggestedFriend(id, 'Private')
+    assert.deepEqual(friend, suggestedFriend(id, 'Private'))
+    const { showMap, showPerf, showBadges } = friend.demoPrivacy
+    policies.add([showMap, showPerf, showBadges].join())
     assert.equal(friend.sharedActivities.length, 3)
     for (const activity of friend.sharedActivities) {
       assert.equal(Boolean(activity.avgHr), showPerf)
       assert.equal(Boolean(activity.durationSec), showPerf)
       assert.equal(Boolean(activity.routeId), showMap)
       assert.equal(Boolean(activity.path), showMap)
-      if (!showMap) assert.equal(activity.title, 'Private')
+      if (!showMap) assert.equal(activity.routeName, 'Private')
     }
-    const updated = withDemoActivities(friend, friends, 'Private')
-    assert.deepEqual(updated.demoPrivacy, friend.demoPrivacy)
-    assert.equal(updated.sharedActivities.length, 6)
-    friends.push(friend)
   }
-  assert.equal(new Set(friends.map(f => JSON.stringify(f.demoPrivacy))).size, 8)
+  assert.equal(policies.size, 6)
+  assert.equal(suggestedFriend('custom', 'Private'), null)
+})
+
+test('Elena shares an editable Lungo Savio with a shorter two-fountain option', () => {
+  const [run] = suggestedFriend('demo-elena', 'Private').sharedActivities
+  assert.equal(run.routeId, 'savio')
+  const { route } = pickRoute(getRoute(run.routeId), { distanceKm: 3.6, fountains: 'more' })
+  assert.ok(route.estimatedSec <= 1500)
+  assert.ok(route.fountains.length >= 2)
 })
 
 test('legacy cropped maps stay hidden for both owner previews and friends', () => {

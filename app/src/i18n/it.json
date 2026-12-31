@@ -173,15 +173,13 @@
     "empty": "Nessuna corsa da riepilogare"
   },
   "friends": {
-    "demoGenerate": "Genera attività demo",
     "privateTitle": "Corsa condivisa",
     "hiddenStats": "Prestazioni nascoste",
     "privateRoute": "Il percorso completo non è condiviso.",
     "header": "Amici",
     "search": "Cerca o aggiungi un amico",
     "count": "Amici trovati: {n}",
-    "suggestedProfiles": "Profili demo da aggiungere",
-    "demoProfile": "Profilo demo",
+    "suggestedProfiles": "Persone consigliate",
     "addShort": "Aggiungi",
     "newActivity": "Nuove attività",
     "add": "Aggiungi {name}",

@@ -9,7 +9,7 @@ import {
   SEED_RUNS,
   SEED_SAVED_ROUTE_IDS,
 } from '../data/mockData'
-import { withDemoActivities } from '../utils/demoFriends'
+import { suggestedFriend } from '../utils/demoFriends'
 import { t } from '../i18n'
 import { recordActivity } from '../utils/activities'
 import { dailyRouteId, generateRoute, getRoute, pickRoute } from '../utils/routes'
@@ -78,6 +78,8 @@ function load() {
         version: VERSION,
         privacy: normalizePrivacy({ ...base.privacy, ...saved.privacy }),
         friends: (saved.friends ?? base.friends).map(friend => {
+          const suggested = suggestedFriend(friend.id, t('friends.privateTitle'))
+          if (suggested) return { ...friend, ...suggested }
           if (!friend.demoPrivacy) return friend
           const demoPrivacy = normalizePrivacy(friend.demoPrivacy)
           const sharedActivities = friend.sharedActivities.map(run =>
@@ -201,16 +203,10 @@ export const actions = {
       friend.id === profile?.id || friend.name.toLowerCase() === normalizedName)) return
     if (profile && state.blockedFriends.some(friend => friend.id === profile.id)) return
     const friend = profile
-      ? { ...profile, name }
+      ? suggestedFriend(profile.id, t('friends.privateTitle'))
       : { id: `f-${Date.now()}`, name, initials: name[0].toUpperCase(), badgeCount: 0, sharedActivities: [] }
+    if (!friend) return
     setState({ friends: [friend, ...state.friends] })
-  },
-
-  generateFriendActivities(id) {
-    setState(({ friends }) => ({
-      friends: friends.map(friend => friend.id === id
-        ? withDemoActivities(friend, friends, t('friends.privateTitle')) : friend),
-    }))
   },
 
   removeFriend: (id) => setState((s) => ({ friends: s.friends.filter((f) => f.id !== id) })),
