@@ -46,8 +46,29 @@ if ! test -s "/out/$1.pdf"; then
 fi
 SCRIPT
 
+FROM debian:bookworm-slim AS report-images
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pil \
+    && rm -rf /var/lib/apt/lists/*
+COPY report/assets/ /source/
+RUN --network=none python3 - <<'PY'
+from pathlib import Path
+from PIL import Image
+
+for source in Path("/source").rglob("*.webp"):
+    target = Path("/images") / source.relative_to("/source")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(source) as image:
+        if "A" in image.getbands():
+            image.save(target.with_suffix(".png"))
+        else:
+            image.save(target.with_suffix(".jpg"), quality=90, optimize=True)
+PY
+
 FROM latex AS report-build
 COPY report/ ./
+COPY --from=report-images /images/ assets/
+# Let graphicx select the generated PNG or JPEG inside the build only.
+RUN find . -name '*.tex' -exec sed -i 's/\.webp}/}/g' {} +
 RUN --network=none compile Geo-Run-Final-Report
 
 FROM latex AS usability-build

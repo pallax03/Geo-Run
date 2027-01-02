@@ -8,6 +8,8 @@ docker build --target report --output type=local,dest=build .
 
 Use target `documents` to also build the [smartphone protocol](../A5/usability-test/README.md). The root Dockerfile supplies LaTeX, fonts and PDF checks.
 
+Store images as WebP under `report/assets/<section>/` and include the `.webp` extension in LaTeX references. The Docker build uses Pillow to generate PNGs for transparent images and JPEGs for the rest. It strips the WebP extension from references inside the container so pdfLaTeX can select the generated files.
+
 If a build fails, export diagnostics for both documents from the repository root.
 
 ```sh

@@ -4,8 +4,7 @@
 !report/preamble.tex
 !report/sections/*.tex
 !report/appendices/*.tex
-!report/assets/*/*.png
-!report/assets/*/*.jpg
+!report/assets/*/*.webp
 !A5/usability-test/main.tex
 !A5/usability-test/scheda.tex
 !A5/usability-test/sezioni/*.tex
