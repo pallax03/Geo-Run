@@ -1,20 +1,188 @@
 \section{Usability testing}
-\subsection{Preparation and procedure}
-The \href{\protocolURL}{test protocol and participant sheets} cover the smartphone web app. Each participant uses the same phone for three simulated tasks. Thinking aloud helps us compare expectations with what appears on screen.
-% Add participants, recruitment, setting, roles and methodology.
-% Link approved blank consent materials.
-\subsection{Tasks and success criteria}
-We left automatic rerouting out of the test. Watching a route change on a phone while sitting still tells us little about how a runner would react to a closed road. We focused on the choices people can make before a run and the information they look for afterwards.
 
-Participants create a profile and add Elena Moretti, a colleague who recommended Geo-Run. They want only their friends to see their routes and badges. We check that their times, pace and heart rate remain private.
+\subsection{Preparation and Run}
 
-On their first outing they decide where to go as they run. We check whether they can start and finish a free run, read the distance, duration and average pace from the summary and save the activity.
+\subsubsection{Evaluation Goals and Methodology}
 
-Elena then recommends her Sunday run along the Savio. Participants have 25 minutes before work and want at least two drinking fountains along the way. We check whether they can find Elena's shared run, adapt it to meet both conditions before setting off and save their own run afterwards.
+During our earlier interviews, we noticed that both regular and occasional
+runners differed strongly in how much data they wanted to share versus
+keep private. We therefore designed the usability test to check how easily
+users could configure privacy settings on GeoRun, record a run and
+understand its summary, and adapt a route shared by a friend to their own
+constraints.
 
-We record the outcome, errors and help received for each task. We time the actions, including reading the results, and exclude instructions, setup and waiting for the simulation. After each task participants rate its ease from 1 (very difficult) to 7 (very easy).
-\subsection{Results and interpretation}
-% Report observations and measurements, successful tasks and pain points.
-% Include only approved, anonymised photos with English captions.
+
+We excluded automatic rerouting from the test. It is difficult to
+replicate the situation of someone encountering a closed road while
+holding a phone and not running.
+
+We ran individual, moderated in-person sessions lasting roughly 15/20
+minutes each, using a think-aloud protocol so participants could explain
+their expectations and doubts as they interacted with the app. Before
+starting, each session covered an overview of the test, answered any
+questions, and collected a signed informed consent form
+(stored separately from the public PDF, which contains anonymized data
+only). Photographs were taken only with participant permission.
+
+\subsubsection{Participants and Team Roles}
+
+We tested the prototype with four participants with different ages,
+running habits, and familiarity with running apps:
+\begin{itemize}
+  \item \textbf{Age groups:} 1 participant under 18, 2 between 18 and 24
+  and 1 aged 25/34.
+  \item \textbf{Running frequency:} 3 participants run less than once a
+  week and 1 runs two to three times a week.
+  \item \textbf{Running apps used:} 3 participants already use apps
+  (in particular Apple Health, Strava and Google Fit), while 1 participant
+  does not use any running app.
+\end{itemize}
+
+All sessions used the same smartphone and the same build of GeoRun. Each
+team member handled individual sessions as follows: \textbf{Alex} ran P1,
+\textbf{Alessandro} ran P2, and \textbf{Sofia} ran P3 and P4. The
+facilitator presented one task at a time and avoided intervening, while
+taking notes on actions, hesitations, and spoken feedback.
+
+The locations where the tests took place are Forlì, Santarcangelo di
+Romagna, and Villa Verucchio. The version of Geo-Run used was the final
+one, which is currently available in the repository. The tests took
+place between December 30, 2026, and January 1, 2027.
+
+
+\subsubsection{Refined Set of Tasks}
+
+Before each participant started, the prototype was reset
+using \textit{Riparti da zero} (\textit{Profilo} $\rightarrow$ \textit{Impostazioni} $\rightarrow$ \textit{Dati}). Participants
+kept the same profile across all three tasks, presented in order of
+increasing complexity:
+
+\begin{enumerate}
+  \item \textbf{Task 1: Getting started on GeoRun (Simple):} inspired by a
+  colleague (Elena Moretti), create a profile with a fictional name and
+  add Elena as a friend. Configure privacy so that only friends can see
+  routes and badges, while time, pace, and heart rate remain private.
+  \item \textbf{Task 2: An unplanned run (Moderate):} start a free run
+  without a preset destination. About 20 seconds later, the facilitator
+  tells the participant they are back home and asks them to report
+  distance, elapsed time, and average pace, then save the run.
+  \item \textbf{Task 3: Elena's route (Complex):} with automatic rerouting
+  disabled (\textit{Ricalcolo automatico} turned off in Settings), find
+  the Savio river route shared by Elena and adapt it for a hot morning
+  with only 25 minutes available and at least two water fountains along
+  the way. Start the run and save it upon finishing.
+\end{enumerate}
+
+
+All the details can be read in this file: \href{\protocolURL}{test protocol and participant sheets}
+in wich you can see the usability testing protocol, task scripts,
+evaluation rules, and anonymized participant sheets 
+
+
+\subsection{Results}
+
+\subsubsection{Quantitative Summary}
+
+Across all four participants (12 total task trials), every task was
+completed autonomously (\textbf{100\% completion rate}, no assistance
+required), with only \textbf{2 errors in total}. Average perceived ease
+(SEQ) was \textbf{6.08/7} overall, and \textbf{4/4 participants (100\%)}
+stated they would use GeoRun for their runs.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Task} & \textbf{Completion} & \textbf{Avg.\ time (range)} & \textbf{Errors} & \textbf{Avg.\ SEQ (range)} \\
+    \midrule
+    T1: Profile \& privacy (Simple) & 4/4 (100\%) & 27.5\,s (10--40\,s) & 1 & 6.25/7 (4--7) \\
+    T2: Free run (Moderate)         & 4/4 (100\%) & 56.3\,s (35--80\,s) & 1 & 6.50/7 (6--7) \\
+    T3: Elena's route (Complex)     & 4/4 (100\%) & 52.5\,s (30--60\,s) & 0 & 5.50/7 (5--7) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Aggregate quantitative results across the four usability testing sessions ($n = 4$).}
+  \label{tab:usability-summary}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Participant} & \textbf{Age (range)} & \textbf{Run times in a week} \\
+    \midrule
+    P1 (18--24, $<$1) & 18/24 & $<$1 \\
+    P2 ($<$18, $<$1)  & $<$18 & $<$1 \\
+    P3 (18--24, 2--3) & 18/24 & 2-3 \\
+    P4 (25--34, $<$1) & 25/34 & $<$1 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-participant personal data.}
+  \label{tab:usability-participants-data}
+\end{table}
+
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Participant} & \textbf{T1 (s / err / SEQ)} & \textbf{T2} & \textbf{T3} & \textbf{Hardest} & \textbf{Would use?} \\
+    \midrule
+    P1 & 40 / 0 / 7 & 80 / 1 / 6 & 30 / 0 / 7 & None & Yes \\
+    P2 & 10 / 0 / 7 & 60 / 0 / 6 & 60 / 0 / 5 & None & Yes \\
+    P3 & 40 / 1 / 4 & 35 / 0 / 7 & 60 / 0 / 5 & Simple* & Yes \\
+    P4 & 20 / 0 / 7 & 50 / 0 / 7 & 60 / 0 / 5 & Complex & Yes \\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-participant results. Every task was completed without assistance. *P3 reported Task 1 as hardest due to their own navigation oversight.}
+  \label{tab:usability-participants}
+\end{table}
+
+Although Task 3 had zero errors, it received the lowest average ease
+score (\textbf{5.50/7}, with three participants giving a 5), indicating
+friction in the workflow rather than outright failure. In contrast,
+Task 2 (free run) achieved the highest average ease score
+(\textbf{6.50/7}), despite taking slightly longer on average because
+the timer included reading the end-of-run summary metrics.
+
+
+Participants described the interface as simple, clean, and welcoming 
+especially for non-runners or occasional runners. The strongest positive
+reactions targeted the environmental parameters (lighting, air quality,
+and fountains), the end-of-run summary feedback (including the Human-AI
+comparison appreciated by P4), and the ability to pick up and customize
+friends' routes. Notably, P3 (experienced runner) described the free
+run flow as: "an app without thousands of useless details, featuring
+some interesting parameters."
+
+
+At the same time, four concrete pain points and gaps emerged:
+\begin{itemize}
+  \item \textbf{Manual regeneration loop in route editing (T3):} P1 felt
+  that parameters should update the route automatically instead of
+  requiring a button press (\textit{Rigenera percorso}) and real-time map
+  feedback. Similarly, P3 found the customization step somewhat
+  cumbersome and had to regenerate the route \textbf{three times} to reach
+  the desired constraints.
+  \item \textbf{Navigation path to Settings and onboarding (T1):} P3 made
+  an extra screen transition and rated T1 at 4/7 because reaching Settings
+  took a few seconds too long. P3 also wished the app asked for the
+  user's name and running preferences immediately on first launch.
+  \item \textbf{Privacy complexity and social side:} while P1 and P2
+  appreciated granular privacy control, P4 felt there were
+  too many privacy options and expressed more interest in social features
+  such as messaging other users.
+  \item \textbf{Missing run and route details:} P2 and P4 requested
+  estimated or burned calories (including a preview before starting). P2
+  asked for route difficulty tiers (flat, hilly, mountain), P3 wanted
+  earlier turn notifications in the top navigation bar during preset runs,
+  and P4 asked for a way to delete recent routes.
+\end{itemize}
+
+% immagini da aggiungere
+
+
 \subsection{Proposed changes}
 % Trace each improvement to specific feedback.
